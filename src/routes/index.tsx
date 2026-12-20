@@ -108,6 +108,26 @@ function Home() {
   };
   useEffect(() => { setHydrated(true); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true); }, []);
   useEffect(() => { const timeout = window.setTimeout(() => setShowWhatsappHint(false), 2700); return () => window.clearTimeout(timeout); }, []);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const elements = document.querySelectorAll<HTMLElement>(
+      '.section-heading, .ecosystem-card, .lead-heading, .lead-card, .feature-copy, .vaccine-visual, .phone-scene, .coverage-card, .coverage-bottom, .step, .difference-inner > div, .faq-list, .final-section > :not(.final-glow)'
+    );
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+    elements.forEach(element => {
+      element.classList.add('scroll-reveal');
+      observer.observe(element);
+    });
+    return () => observer.disconnect();
+  }, []);
   const contact = () => {
     if (vellar.whatsapp) window.open(`https://wa.me/${vellar.whatsapp}?text=${encodeURIComponent('Olá! Quero conhecer a proteção VELLAR para meu veículo elétrico.')}`, '_blank', 'noopener,noreferrer');
     else setModal('contact');
