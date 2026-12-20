@@ -666,10 +666,10 @@ h1, h2, h3, p, a, button, span {
 .consultation-page .portal-kicker { color: var(--consult-green); font-size: 8px; }
 .consultation-page .portal-panel h2 {
   margin: 8px 0 6px;
-  color: var(--consult-ink);
+  color: #f2f5f2;
   font-size: 20px;
 }
-.consultation-page .portal-panel>p { color: var(--consult-muted); font-size: 10px; }
+.consultation-page .portal-panel>p { color: #a4ada6; font-size: 10px; }
 .consultation-page .portal-form { gap: 8px; margin-top: 18px; }
 .consultation-page .portal-form label { color: #424a44; }
 .consultation-page .portal-code-input,
@@ -686,7 +686,7 @@ h1, h2, h3, p, a, button, span {
   box-shadow: 0 0 0 3px rgba(9,184,50,.09);
 }
 .consultation-page .portal-code-input input,
-.consultation-page .portal-text-input { color: var(--consult-ink); }
+.consultation-page .portal-text-input { color: #f2f5f2; }
 .consultation-page .portal-code-input input::placeholder,
 .consultation-page .portal-text-input::placeholder { color: #929a94; }
 .consultation-page .portal-code-input button { background: #f1f4f1; color: #667068; }
@@ -710,16 +710,16 @@ h1, h2, h3, p, a, button, span {
   color: var(--consult-green);
   background: #f2fbf4;
 }
-.consultation-page .void-location strong { color: var(--consult-ink); }
-.consultation-page .void-location span { color: var(--consult-muted); }
+.consultation-page .void-location strong { color: #f2f5f2; }
+.consultation-page .void-location span { color: #a4ada6; }
 .consultation-page .void-location .void-index { color: #a0a8a1; }
 .consultation-page .void-equal {
   margin-top: 6px;
   padding: 10px;
-  border-color: #d9f0de;
+  border-color: rgba(9,225,56,.2);
   border-radius: 8px;
-  background: #f5fbf6;
-  color: #3f4941;
+  background: rgba(9,225,56,.07);
+  color: #d3ddd5;
 }
 .consultation-page .void-equal svg,
 .consultation-page .portal-guide-foot svg { color: var(--consult-green); }
