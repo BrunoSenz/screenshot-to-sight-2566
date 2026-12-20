@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## VELLAR architecture
+- Keep editable brand/product names and the commercial WhatsApp in `src/components/vellar-content.ts` so provisional business values can change centrally.
+- The institutional site uses in-page anchors; product visuals are illustrative, not an operational vehicle registry.
