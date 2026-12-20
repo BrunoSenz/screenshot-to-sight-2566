@@ -454,6 +454,8 @@ h1, h2, h3, p, a, button, span {
 .lead-field-label option { background:#171b18; color:white; }
 
 
-/* Official VELLAR mark reused from the Consultoria brand */
-.brand-mark { display:block; width:1.55em; height:1.55em; flex:0 0 auto; object-fit:contain; }
-.brand-small .brand-mark { width:1.35em; height:1.35em; }
+/* Official VELLAR mark and wordmark aligned inside the navigation capsule */
+.brand { font-family:'Inter',sans-serif; font-weight:750; display:inline-flex; align-items:center; line-height:1; }
+.floating-nav > a { display:flex; align-items:center; }
+.brand-mark { display:block; width:1.15em; height:1.15em; flex:0 0 auto; align-self:center; object-fit:contain; }
+.brand-small .brand-mark { width:1.15em; height:1.15em; }
