@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, BatteryCharging, CheckCircle2, Fingerprint, Help
 import { Link } from '@tanstack/react-router';
 import { Brand } from '@/components/vellar-visuals';
 
-function PortalShell({ children, eyebrow, title, description }: { children: ReactNode; eyebrow: string; title: React.ReactNode; description: string }) {
+function PortalShell({ children, eyebrow, title, description }: { children: ReactNode; eyebrow: string; title: ReactNode; description: string }) {
   return <main className="portal-page">
     <div className="portal-noise" aria-hidden="true"/>
     <header className="portal-header"><Link to="/" aria-label="Voltar ao início"><Brand/></Link><Link to="/" className="portal-back"><ArrowLeft size={15}/> Voltar ao site</Link></header>
