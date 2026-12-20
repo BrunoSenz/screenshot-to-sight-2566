@@ -814,3 +814,7 @@ h1, h2, h3, p, a, button, span {
   .portal-floating-nav .brand svg { width: 18px; height: 22px; }
   .portal-floating-nav .nav-cta { font-size: 8px; padding: 9px 9px; }
 }
+
+@media(min-width:761px) { .consultation-page .portal-main { padding-top:112px; } }
+@media(max-width:760px) { .consultation-page .portal-main { padding-top:92px; } }
+@media(max-width:420px) { .consultation-page .portal-main { padding-top:88px; } }
