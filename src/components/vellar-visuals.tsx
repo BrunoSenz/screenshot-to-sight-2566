@@ -14,7 +14,16 @@ export function QRVisual() {
 }
 
 export function VaccineVisual() {
-  return <div className="vaccine-visual" aria-label="Conceito visual do kit de identificação Vellar"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="kit-card"><div className="kit-top"><Brand compact/><ShieldCheck size={23}/></div><span className="kit-overline">IDENTIFICAÇÃO INTELIGENTE</span><h3>Um novo nível<br/>de proteção.</h3><div className="kit-bottom"><QRVisual/><div><strong>VACINA ANTIFURTO</strong><span>Identidade única. Segurança integrada.</span><small>VLR · 000 248 617</small></div></div><div className="kit-edge"/></div><div className="identifier-tag"><Fingerprint size={26}/><div><strong>Identidade protegida</strong><span>Integrada ao seu veículo</span></div><Check size={16}/></div><span className="visual-caption">Representação ilustrativa do kit</span></div>;
+  return <div className="vaccine-visual vaccine-photo-scene" aria-label="Foto real da identificação antifurto aplicada em uma moto elétrica">
+    <div className="vaccine-photo-card">
+      <img src="/images/traseira-moto-vacina.jpeg" alt="Adesivo de identificação antifurto aplicado na traseira de uma moto elétrica" loading="lazy"/>
+      <div className="vaccine-photo-shade"/>
+      <div className="vaccine-photo-top"><span><Fingerprint size={15}/> VACINA ANTIFURTO</span><ShieldCheck size={21}/></div>
+      <div className="vaccine-photo-caption"><strong>Identificação aplicada ao veículo.</strong><span>Um detalhe visível, integrado à proteção Vellar.</span></div>
+    </div>
+    <div className="identifier-tag"><Fingerprint size={25}/><div><strong>Identidade protegida</strong><span>Integrada ao seu veículo</span></div><Check size={16}/></div>
+    <span className="visual-caption">Aplicação real da identificação Vellar</span>
+  </div>;
 }
 
 export function PhoneVisual() {
