@@ -162,7 +162,7 @@ function Home() {
         <p>Um cuidado pensado para acompanhar sua mobilidade elétrica — do veículo aos componentes que fazem parte dele.</p>
       </div>
       <div className="protect-coverage-layout">
-        <article className="protect-main-coverage"><img className="protect-main-image" src="/images/traseira-moto-vacina.jpeg" alt="Detalhe traseiro de uma moto elétrica com identificação antifurto Vellar" loading="lazy"/><div className="protect-main-top"><span>01 / COBERTURA</span><ShieldCheck size={22}/></div><div><h3>{coverage[0].title}</h3><p>{coverage[0].text}</p></div><span className="protect-main-watermark">+</span></article>
+        <article className="protect-main-coverage"><div className="protect-main-top"><span>01 / COBERTURA</span><ShieldCheck size={22}/></div><div><h3>{coverage[0].title}</h3><p>{coverage[0].text}</p></div><span className="protect-main-watermark">+</span></article>
         <div className="protect-support-list">{coverage.slice(1).map(({icon: Icon, title, text}, i) => <article className="protect-support-item" key={title}><span className="protect-support-index">0{ i + 2 }</span><span className="protect-support-icon"><Icon size={20}/></span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight className="protect-support-arrow" size={16}/></article>)}</div>
       </div>
       <div className="protect-bundle">
