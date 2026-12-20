@@ -1,6 +1,6 @@
 export const vellar = {
   name: 'Vellar',
-  protectionName: 'Vellar Proteção',
+  protectionName: 'Vellar Protect+',
   vaccineName: 'Vacina Antifurto',
   consultationName: 'Vellar ID',
   whatsapp: '5511920058322',
