@@ -169,12 +169,20 @@ function Home() {
     </div></section>
 
     <section id="vacina" className="feature-section vaccine-integrated-section"><div className="container">
-      <div className="section-heading vaccine-integrated-heading"><span className="eyebrow"><span className="tiny-line"/> RECURSOS JÁ INCLUÍDOS NO PROTECT+</span><h2>Mais soluções.<br/><span>Sem custo adicional.</span></h2><p>O Vellar ID e a Vacina Antifurto fazem parte do Vellar Protect+. Você não precisa contratar esses recursos separadamente.</p></div>
-      <div className="split-layout vaccine-integrated-layout">
-        <div className="feature-copy"><span className="eyebrow"><Fingerprint size={15}/> {vellar.vaccineName}</span><span className="included-label"><Check size={11}/> INCLUSA NO VELLAR PROTECT+</span><h2>Seu veículo tem valor.<br/>Agora, tem <span>identidade.</span></h2><p>Uma camada adicional de segurança que combina identificação e controle. Os selos com tecnologia VOID evidenciam tentativas de remoção, enquanto um código exclusivo vincula o veículo aos componentes identificados.</p><ul className="feature-list"><li><CircleCheck/>Código interno exclusivo para vincular o veículo ao chassi e à bateria</li><li><CircleCheck/>Selos com tecnologia VOID que deixam evidências em caso de tentativa de remoção</li><li><CircleCheck/>Presença visual que reforça a identificação e acrescenta uma camada de dissuasão</li><li><CircleCheck/>QR Code para consultar a identificação e a situação cadastral do veículo</li></ul><span className="feature-note"><Shield size={13}/>Identificação, rastreabilidade e evidências visuais de violação em uma camada adicional de segurança.</span></div>
-        <VaccineVisual/>
+      <div className="vaccine-simple-heading">
+        <span className="eyebrow"><span className="tiny-line"/> INCLUSO NO VELLAR PROTECT+</span>
+        <h2>Proteção que vai além<br/>do <span>veículo.</span></h2>
+        <p>Recursos de identificação e consulta já fazem parte da sua proteção, sem custo adicional.</p>
       </div>
-      <a href="#consulta" className="vaccine-id-included"><span className="vaccine-id-mark"><ScanLine size={21}/></span><span className="vaccine-id-copy"><small>CONSULTA E IDENTIDADE</small><strong>Vellar ID</strong><em>Também incluso no Vellar Protect+, sem contratação separada.</em></span><span className="vaccine-id-link">Conhecer <ArrowUpRight size={16}/></span></a>
+      <div className="vaccine-simple-layout">
+        <VaccineVisual/>
+        <div className="vaccine-simple-copy">
+          <span className="eyebrow"><Fingerprint size={15}/> {vellar.vaccineName}</span>
+          <h3>Identificação antifurto.</h3>
+          <p>Selos com tecnologia VOID e um código exclusivo ajudam a identificar o veículo, o chassi e a bateria, além de evidenciar tentativas de remoção.</p>
+        </div>
+      </div>
+      <a href="#consulta" className="vaccine-simple-id"><span><strong>Vellar ID</strong> também está incluído no Protect+.</span><span>Conhecer <ArrowUpRight size={15}/></span></a>
     </div></section>
     <section id="interesse" className="section lead-section">
       <div className="container">
