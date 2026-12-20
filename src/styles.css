@@ -1259,3 +1259,83 @@ h1, h2, h3, p, a, button, span {
  .vaccine-simple-copy p { font-size:12px; line-height:1.75; }
  .vaccine-simple-id { margin-top:22px; padding:14px 0; font-size:11px; }
 }
+
+
+/* Minimal associate login */
+.login-page {
+  min-height:100svh;
+  padding:1px 24px 48px;
+  background:#fff;
+  color:#171b18;
+}
+.login-island {
+  width:max-content;
+  min-width:150px;
+  justify-content:center;
+  padding:13px 25px;
+  background:rgba(255,255,255,.88);
+  border:1px solid #e7ebe8;
+  box-shadow:0 8px 30px rgba(20,35,24,.09);
+  backdrop-filter:blur(22px);
+}
+.login-island .brand { color:#171b18; }
+.login-content {
+  width:min(100%,360px);
+  margin:clamp(150px,25vh,220px) auto 0;
+}
+.login-content h1 {
+  margin:0 0 30px;
+  color:#171b18;
+  font-size:29px;
+  line-height:1.15;
+  font-weight:650;
+  letter-spacing:-1.1px;
+}
+.login-form { display:grid; gap:10px; }
+.login-form label {
+  margin-top:8px;
+  color:#303832;
+  font-size:12px;
+  font-weight:550;
+}
+.login-form input {
+  width:100%;
+  min-height:49px;
+  padding:0 14px;
+  border:1px solid #dce3de;
+  border-radius:8px;
+  outline:none;
+  background:#fff;
+  color:#171b18;
+  font:inherit;
+  font-size:14px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.login-form input::placeholder { color:#a0aaa3; }
+.login-form input:focus {
+  border-color:#09b936;
+  box-shadow:0 0 0 3px rgba(9,225,56,.10);
+}
+.login-submit {
+  min-height:49px;
+  margin-top:14px;
+  border:0;
+  border-radius:8px;
+  background:#09e138;
+  color:#102015;
+  font-size:13px;
+  font-weight:650;
+  transition:filter .2s,transform .2s;
+}
+.login-submit:hover { filter:brightness(.96); transform:translateY(-1px); }
+.login-notice {
+  margin-top:16px;
+  color:#657068;
+  font-size:11px;
+  line-height:1.6;
+}
+@media(max-width:600px) {
+  .login-page { padding-inline:22px; }
+  .login-content { margin-top:clamp(145px,25vh,195px); }
+  .login-content h1 { font-size:27px; margin-bottom:26px; }
+}
