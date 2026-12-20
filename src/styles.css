@@ -823,4 +823,4 @@ h1, h2, h3, p, a, button, span {
 @media(max-width:420px) { .consultation-page .portal-main { padding-top:88px; } }
 
 .protect-plus { color: var(--primary); letter-spacing: 0; }
-.coverage-section .section-heading .eyebrow .protect-name { color: #fff; letter-spacing: 0; }
+.coverage-section .section-heading .eyebrow { gap: 0; letter-spacing: 0; }.coverage-section .section-heading .eyebrow .protect-name { color: #fff; letter-spacing: 0; }
