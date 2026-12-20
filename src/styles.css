@@ -599,3 +599,158 @@ h1, h2, h3, p, a, button, span {
 .portal-panel{background:var(--card);box-shadow:0 16px 48px oklch(0 0 0/.12)}
 .portal-guide{background:var(--card)}
 @media(max-width:760px){.portal-main{padding-top:44px}.portal-intro h1{font-size:clamp(34px,7.5vw,43px)}}
+
+
+/* Clean white visual identity for the public consultation page */
+.consultation-page {
+  --consult-ink: #171a18;
+  --consult-muted: #626963;
+  --consult-border: #e5e9e5;
+  --consult-green: #09b832;
+  background: #fff;
+  color: var(--consult-ink);
+}
+.consultation-page .portal-noise { display: none; }
+.consultation-page .portal-header {
+  width: min(1120px,calc(100% - 64px));
+  padding: 17px 0;
+  border-bottom: 1px solid var(--consult-border);
+}
+.consultation-page .portal-header .brand { color: var(--consult-ink); }
+.consultation-page .portal-header .brand svg { color: var(--consult-green); }
+.consultation-page .portal-back { color: #5e665f; }
+.consultation-page .portal-back:hover { color: var(--consult-green); }
+.consultation-page .portal-main {
+  width: min(1000px,calc(100% - 64px));
+  padding: 34px 0 30px;
+}
+.consultation-page .portal-intro {
+  max-width: 760px;
+  margin: 0 auto 22px;
+  text-align: left;
+}
+.consultation-page .portal-intro .eyebrow { color: var(--consult-green); }
+.consultation-page .portal-intro .tiny-line { background: var(--consult-green); }
+.consultation-page .portal-intro h1 {
+  margin: 8px 0 7px;
+  color: var(--consult-ink);
+  font-size: clamp(30px,4vw,40px);
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+.consultation-page .portal-intro h1 span { color: var(--consult-green); }
+.consultation-page .portal-intro>p {
+  max-width: 650px;
+  margin: 0;
+  color: var(--consult-muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.consultation-page .portal-grid { grid-template-columns: 1fr .92fr; gap: 14px; }
+.consultation-page .portal-panel {
+  padding: 23px;
+  border: 1px solid var(--consult-border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(20,35,22,.045);
+}
+.consultation-page .portal-panel-icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border: 1px solid #d9f4df;
+  border-radius: 9px;
+  color: var(--consult-green);
+  background: #f2fbf4;
+}
+.consultation-page .portal-kicker { color: var(--consult-green); font-size: 8px; }
+.consultation-page .portal-panel h2 {
+  margin: 8px 0 6px;
+  color: var(--consult-ink);
+  font-size: 20px;
+}
+.consultation-page .portal-panel>p { color: var(--consult-muted); font-size: 10px; }
+.consultation-page .portal-form { gap: 8px; margin-top: 18px; }
+.consultation-page .portal-form label { color: #424a44; }
+.consultation-page .portal-code-input,
+.consultation-page .portal-text-input {
+  border-color: #dce3dd;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--consult-ink);
+}
+.consultation-page .portal-code-input { height: 49px; }
+.consultation-page .portal-code-input:focus-within,
+.consultation-page .portal-text-input:focus {
+  border-color: var(--consult-green);
+  box-shadow: 0 0 0 3px rgba(9,184,50,.09);
+}
+.consultation-page .portal-code-input input,
+.consultation-page .portal-text-input { color: var(--consult-ink); }
+.consultation-page .portal-code-input input::placeholder,
+.consultation-page .portal-text-input::placeholder { color: #929a94; }
+.consultation-page .portal-code-input button { background: #f1f4f1; color: #667068; }
+.consultation-page .portal-submit {
+  min-height: 46px;
+  margin-top: 5px;
+  border-radius: 8px;
+  background: #09e138;
+  color: #07150a;
+}
+.consultation-page .portal-submit:hover { box-shadow: 0 6px 18px rgba(9,225,56,.18); }
+.consultation-page .portal-privacy { margin-top: 15px; color: #707971; }
+.consultation-page .portal-privacy svg { color: var(--consult-green); }
+.consultation-page .portal-guide>p { margin-bottom: 14px; }
+.consultation-page .void-location { padding: 11px 0; border-color: var(--consult-border); }
+.consultation-page .void-location-icon {
+  width: 36px;
+  height: 36px;
+  border-color: #d9f4df;
+  border-radius: 9px;
+  color: var(--consult-green);
+  background: #f2fbf4;
+}
+.consultation-page .void-location strong { color: var(--consult-ink); }
+.consultation-page .void-location span { color: var(--consult-muted); }
+.consultation-page .void-location .void-index { color: #a0a8a1; }
+.consultation-page .void-equal {
+  margin-top: 6px;
+  padding: 10px;
+  border-color: #d9f0de;
+  border-radius: 8px;
+  background: #f5fbf6;
+  color: #3f4941;
+}
+.consultation-page .void-equal svg,
+.consultation-page .portal-guide-foot svg { color: var(--consult-green); }
+.consultation-page .portal-guide-foot { margin-top: 14px; color: var(--consult-muted); }
+.consultation-page .portal-disclaimer {
+  max-width: 900px;
+  margin: 16px auto 0;
+  color: #737b75;
+  font-size: 9px;
+  text-align: left;
+}
+.consultation-page .portal-footer {
+  width: min(1120px,calc(100% - 64px));
+  padding: 14px 0;
+  border-color: var(--consult-border);
+  color: #7a827c;
+}
+.consultation-page .portal-footer svg { color: var(--consult-green); }
+@media(max-width:760px) {
+  .consultation-page .portal-header { width: calc(100% - 40px); padding: 14px 0; }
+  .consultation-page .portal-main { width: calc(100% - 40px); padding: 25px 0 24px; }
+  .consultation-page .portal-intro { margin-bottom: 17px; }
+  .consultation-page .portal-intro h1 { font-size: 32px; }
+  .consultation-page .portal-grid { grid-template-columns: 1fr; gap: 11px; }
+  .consultation-page .portal-panel { padding: 20px; }
+  .consultation-page .portal-footer { width: calc(100% - 40px); }
+}
+@media(max-width:420px) {
+  .consultation-page .portal-header,
+  .consultation-page .portal-footer { width: calc(100% - 32px); }
+  .consultation-page .portal-main { width: calc(100% - 32px); padding-top: 21px; }
+  .consultation-page .portal-intro h1 { font-size: 30px; }
+  .consultation-page .portal-panel { padding: 18px; }
+}
