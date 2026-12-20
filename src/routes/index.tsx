@@ -39,7 +39,7 @@ const steps = [
   ['Vistoria digital', 'Envie os registros para conferência da equipe.'],
   ['Ativação', 'Com as etapas concluídas e validadas, sua proteção é ativada.'],
 ];
-function ProtectPlus() { return <>Vellar Protect<span className="protect-plus">+</span></>; }
+function ProtectPlus() { return <><span className="protect-name">Vellar Protect</span><span className="protect-plus">+</span></>; }
 
 function VehicleTypeIcon({ type }: { type: 'moto' | 'scooter' | 'ebike' }) {
   const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
