@@ -21,8 +21,7 @@ export function VaccineVisual() {
       <div className="vaccine-photo-top"><span><Fingerprint size={15}/> VACINA ANTIFURTO</span><ShieldCheck size={21}/></div>
       <div className="vaccine-photo-caption"><strong>Identificação aplicada ao veículo.</strong><span>Um detalhe visível, integrado à proteção Vellar.</span></div>
     </div>
-    <div className="identifier-tag"><Fingerprint size={25}/><div><strong>Identidade protegida</strong><span>Integrada ao seu veículo</span></div><Check size={16}/></div>
-    <span className="visual-caption">Aplicação real da identificação Vellar</span>
+    <div className="vaccine-photo-info"><span className="vaccine-photo-info-icon"><Fingerprint size={19}/></span><div><strong>Identidade protegida</strong><span>Identificação integrada ao seu veículo.</span></div><Check className="vaccine-photo-info-check" size={17}/></div>
   </div>;
 }
 
