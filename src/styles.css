@@ -476,3 +476,42 @@ h1, h2, h3, p, a, button, span {
 .whatsapp-hint.is-visible { opacity:1; transform:translateX(0); }
 @media(max-width:760px) { .whatsapp-float-wrap { right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); gap:10px; } .whatsapp-hint { font-size:11px; } }
 @media(prefers-reduced-motion:reduce) { .whatsapp-float-wrap,.whatsapp-hint { animation:none; } }
+
+
+/* Lightweight scroll reveals: activated only after hydration and once per element */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity .55s ease, transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+.ecosystem-card.scroll-reveal:nth-child(2),
+.coverage-card.scroll-reveal:nth-child(2),
+.step.scroll-reveal:nth-child(2),
+.difference-items > .scroll-reveal:nth-child(2) { transition-delay: 70ms; }
+.ecosystem-card.scroll-reveal:nth-child(3),
+.coverage-card.scroll-reveal:nth-child(3),
+.step.scroll-reveal:nth-child(3),
+.difference-items > .scroll-reveal:nth-child(3) { transition-delay: 140ms; }
+.coverage-card.scroll-reveal:nth-child(4),
+.step.scroll-reveal:nth-child(4),
+.difference-items > .scroll-reveal:nth-child(4) { transition-delay: 210ms; }
+.step.scroll-reveal:nth-child(5),
+.difference-items > .scroll-reveal:nth-child(5) { transition-delay: 280ms; }
+@media (max-width: 600px) {
+  .scroll-reveal { transform: translate3d(0, 12px, 0); transition-duration: .45s; }
+  .step.scroll-reveal:nth-child(n),
+  .coverage-card.scroll-reveal:nth-child(n),
+  .difference-items > .scroll-reveal:nth-child(n) { transition-delay: 0ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
