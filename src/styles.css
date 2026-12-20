@@ -756,7 +756,7 @@ h1, h2, h3, p, a, button, span {
 }
 
 
-/* Shared floating navigation for portal pages, adapted to the white identity */
+/* Portal pages reuse the original dark floating navigation identity */
 .portal-floating-nav {
   position: fixed;
   z-index: 80;
@@ -765,21 +765,21 @@ h1, h2, h3, p, a, button, span {
   transform: translateX(-50%);
   width: min(1120px,calc(100% - 64px));
   padding: 13px 20px;
-  border: 1px solid #e3e8e3;
-  border-radius: 999px;
-  background: rgba(255,255,255,.94);
-  color: #171a18;
-  box-shadow: 0 8px 32px rgba(20,35,22,.09);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: var(--glass);
+  color: var(--foreground);
+  box-shadow: 0 8px 40px oklch(0 0 0 / .2);
   backdrop-filter: blur(22px);
 }
-.portal-floating-nav .brand { color: #171a18; }
-.portal-floating-nav .brand svg { color: #09b832; }
+.portal-floating-nav .brand { color: var(--foreground); }
+.portal-floating-nav .brand svg { color: var(--primary); }
 .portal-floating-nav .nav-links { gap: 24px; }
-.portal-floating-nav .nav-links a { color: #525b54; }
-.portal-floating-nav .nav-links a:hover,
-.portal-floating-nav .nav-links .nav-member-link { color: #079d2b!important; }
-.portal-floating-nav .nav-cta { background: #09e138; color: #07150a; }
-.portal-floating-nav .menu-button { color: #171a18; }
+.portal-floating-nav .nav-links a { color: var(--muted-foreground); }
+.portal-floating-nav .nav-links a:hover { color: var(--foreground); }
+.portal-floating-nav .nav-links .nav-member-link { color: var(--primary)!important; }
+.portal-floating-nav .nav-cta { background: var(--primary); color: var(--primary-foreground); }
+.portal-floating-nav .menu-button { color: var(--foreground); }
 .portal-main { padding-top: 112px; }
 @media(max-width:1050px) {
   .portal-floating-nav { width: calc(100% - 48px); }
@@ -797,15 +797,15 @@ h1, h2, h3, p, a, button, span {
     left: 0;
     right: 0;
     padding: 22px;
-    border: 1px solid #e3e8e3;
+    border: 1px solid var(--border);
     border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 12px 30px rgba(20,35,22,.1);
+    background: var(--card);
+    box-shadow: 0 12px 30px oklch(0 0 0 / .2);
     flex-direction: column;
     align-items: flex-start;
     gap: 20px;
   }
-  .portal-floating-nav .nav-links a { font-size: 12px; }
+  .portal-floating-nav .nav-links a { font-size: 12px; color: var(--foreground); }
   .portal-main { padding-top: 92px; }
 }
 @media(max-width:420px) {
