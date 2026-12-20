@@ -522,3 +522,10 @@ h1, h2, h3, p, a, button, span {
 @media (max-width:600px) { .hero-content { padding-top:133px; } }
 @media (max-width:420px) { .hero-content { padding-top:120px; } }
 @media (max-width:350px) { .hero-content { padding-top:112px; } }
+
+/* Fine adjustment to hero top spacing */
+.hero-content { padding-top:195px; }
+@media (max-width:1050px) { .hero-content { padding-top:123px; } }
+@media (max-width:600px) { .hero-content { padding-top:125px; } }
+@media (max-width:420px) { .hero-content { padding-top:112px; } }
+@media (max-width:350px) { .hero-content { padding-top:104px; } }
