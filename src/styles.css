@@ -517,47 +517,74 @@ h1, h2, h3, p, a, button, span {
 }
 
 
-/* National reach — Brazil outline and state reference markers */
+/* National reach — restrained dark section with a clean Brazil outline */
 .national-section {
-  position:relative; overflow:hidden; padding:92px 0;
-  background:radial-gradient(ellipse at 76% 48%,rgba(9,225,56,.075),transparent 42%),#0b100d;
-  border-block:1px solid rgba(9,225,56,.12);
+  position:relative;
+  overflow:hidden;
+  padding:76px 0 82px;
+  background:#080b09;
+  border-block:1px solid rgba(255,255,255,.07);
 }
-.national-layout { display:grid; grid-template-columns:.82fr 1.18fr; gap:55px; align-items:center; }
-.national-heading { max-width:430px; }
-.national-heading h2 { margin:18px 0 18px; font-size:clamp(36px,4.5vw,54px); line-height:1.04; letter-spacing:-.06em; }
+.national-layout {
+  display:grid;
+  grid-template-columns:.78fr 1.22fr;
+  align-items:center;
+  gap:44px;
+}
+.national-heading { max-width:390px; }
+.national-heading h2 {
+  margin:18px 0 16px;
+  font-size:clamp(38px,4.8vw,58px);
+  line-height:1.02;
+  letter-spacing:-.065em;
+}
 .national-heading h2 span { color:#09E138; }
-.national-heading>p { max-width:360px; color:rgba(255,255,255,.58); font-size:12px; line-height:1.9; }
-.national-stats { display:flex; align-items:center; gap:25px; margin-top:34px; }
-.national-stats>div { display:flex; flex-direction:column; gap:5px; }
-.national-stats strong { color:#09E138; font-size:27px; line-height:1; letter-spacing:-1px; }
-.national-stats span { color:rgba(255,255,255,.48); font-size:9px; }
-.national-stats i { width:1px; height:34px; background:rgba(255,255,255,.14); }
-.national-note { display:flex; align-items:center; gap:9px; margin-top:34px; color:rgba(255,255,255,.4); font-size:9px; line-height:1.6; }
-.national-note .status-dot { flex:0 0 auto; }
-.national-map { position:relative; min-width:0; min-height:510px; display:grid; place-items:center; isolation:isolate; }
-.map-grid-glow { position:absolute; inset:8% 3%; z-index:-1; opacity:.35; background-image:linear-gradient(rgba(9,225,56,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(9,225,56,.055) 1px,transparent 1px); background-size:34px 34px; mask-image:radial-gradient(ellipse,black 10%,transparent 72%); }
-.brazil-outline { width:min(100%,500px); height:auto; overflow:visible; filter:drop-shadow(0 0 15px rgba(9,225,56,.12)); }
-.brazil-outline>path { fill:rgba(9,225,56,.025); stroke:url(#brazilStroke); stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
-.map-target { cursor:default; }
-.target-pulse { fill:rgba(9,225,56,.12); stroke:rgba(9,225,56,.48); stroke-width:1; }
-.target-core { fill:#09E138; filter:drop-shadow(0 0 5px rgba(9,225,56,.95)); }
-.map-caption { position:absolute; bottom:13px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; width:max-content; max-width:100%; color:rgba(255,255,255,.38); font-size:8px; letter-spacing:1.25px; white-space:nowrap; }
-.map-caption-dot { width:6px; height:6px; border-radius:50%; background:#09E138; box-shadow:0 0 10px rgba(9,225,56,.8); }
+.national-heading>p {
+  max-width:340px;
+  color:rgba(255,255,255,.56);
+  font-size:13px;
+  line-height:1.85;
+}
+.national-map {
+  display:grid;
+  place-items:center;
+  min-width:0;
+  min-height:430px;
+  padding:12px 30px;
+}
+.brazil-outline {
+  display:block;
+  width:min(100%,430px);
+  height:auto;
+  overflow:visible;
+}
+.brazil-shape {
+  fill:rgba(9,225,56,.012);
+  stroke:#09E138;
+  stroke-width:.32;
+  stroke-linejoin:round;
+  stroke-linecap:round;
+  vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 1.2px rgba(9,225,56,.35));
+}
+.map-target circle:first-child {
+  fill:rgba(9,225,56,.10);
+  stroke:rgba(9,225,56,.52);
+  stroke-width:.12;
+}
+.map-target .target-core {
+  fill:#09E138;
+  filter:drop-shadow(0 0 1px rgba(9,225,56,.9));
+}
 @media(max-width:760px) {
-  .national-section { padding:65px 0 54px; }
-  .national-layout { grid-template-columns:1fr; gap:15px; }
-  .national-heading { max-width:560px; text-align:center; margin-inline:auto; }
-  .national-heading h2 { font-size:38px; }
-  .national-heading>p { margin-inline:auto; font-size:11px; }
-  .national-stats { justify-content:center; margin-top:25px; }
-  .national-note { justify-content:center; margin-top:22px; font-size:8px; }
-  .national-map { min-height:390px; margin-top:-5px; }
-  .brazil-outline { width:min(100%,390px); }
-  .map-caption { bottom:0; font-size:7px; letter-spacing:1px; }
+  .national-section { padding:62px 0 52px; }
+  .national-layout { grid-template-columns:1fr; gap:10px; }
+  .national-heading { max-width:540px; margin:0 auto; text-align:center; }
+  .national-heading h2 { margin:14px 0 12px; font-size:clamp(36px,9vw,46px); }
+  .national-heading>p { margin:0 auto; max-width:350px; font-size:12px; }
+  .national-map { min-height:0; padding:20px 14px 0; }
+  .brazil-outline { width:min(100%,360px); }
 }
-@media(max-width:390px) {
-  .national-map { min-height:340px; }
-  .national-heading h2 { font-size:34px; }
+@media(max-width:380px) {
+  .national-map { padding-inline:4px; }
 }
-@media(prefers-reduced-motion:reduce) { .target-pulse { animation:none; } }
