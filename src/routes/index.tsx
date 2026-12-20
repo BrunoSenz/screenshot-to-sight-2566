@@ -127,7 +127,7 @@ function Home() {
     }
   };
   useEffect(() => { setHydrated(true); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true); }, []);
-  useEffect(() => { const timeout = window.setTimeout(() => setShowWhatsappHint(false), 2700); return () => window.clearTimeout(timeout); }, []);
+  useEffect(() => { const timeout = window.setTimeout(() => setShowWhatsappHint(false), 5000); return () => window.clearTimeout(timeout); }, []);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const elements = document.querySelectorAll<HTMLElement>(
