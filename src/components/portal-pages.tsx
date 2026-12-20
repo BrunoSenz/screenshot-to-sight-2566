@@ -3,8 +3,8 @@ import { ArrowLeft, ArrowRight, BatteryCharging, CheckCircle2, Fingerprint, Help
 import { Link } from '@tanstack/react-router';
 import { Brand } from '@/components/vellar-visuals';
 
-function PortalShell({ children, eyebrow, title, description }: { children: ReactNode; eyebrow: string; title: ReactNode; description: string }) {
-  return <main className="portal-page">
+function PortalShell({ children, eyebrow, title, description, pageClassName = '' }: { children: ReactNode; eyebrow: string; title: ReactNode; description: string; pageClassName?: string }) {
+  return <main className={`portal-page ${pageClassName}`}>
     <div className="portal-noise" aria-hidden="true"/>
     <header className="portal-header"><Link to="/" aria-label="Voltar ao início"><Brand/></Link><Link to="/" className="portal-back"><ArrowLeft size={15}/> Voltar ao site</Link></header>
     <div className="portal-main">
@@ -22,7 +22,7 @@ export function ConsultationPage({ initialCode = '' }: { initialCode?: string })
     event.preventDefault();
     if (code.trim()) setSubmitted(true);
   };
-  return <PortalShell eyebrow="VELLAR CONSULTA" title={<>Consulta de<br/><span>identificação.</span></>} description="Verifique o registro de identificação de um veículo utilizando o código impresso nos selos de segurança VELLAR.">
+  return <PortalShell eyebrow="VELLAR CONSULTA" title={<>Consulta de<br/><span>identificação.</span></>} description="Verifique o registro de identificação de um veículo utilizando o código impresso nos selos de segurança VELLAR." pageClassName="consultation-page">
     <div className="portal-grid consultation-portal-grid">
       <section className="portal-panel consultation-search-panel">
         <div className="portal-panel-icon"><ScanLine size={22}/></div>
