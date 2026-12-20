@@ -2,7 +2,7 @@ export const vellar = {
   name: 'VELLAR',
   protectionName: 'VELLAR Proteção',
   vaccineName: 'Vacina Antifurto',
-  consultationName: 'VELLAR Consulta',
+  consultationName: 'Vellar ID',
   whatsapp: '5511920058322',
 };
 export const brands = ['GOO', 'HITWAY', 'SHINERAY', 'VOLTZ', 'WATTS', 'TAILG', 'NIU', 'YADEA', 'CALOI', 'SENSE', 'XIAOMI'];
