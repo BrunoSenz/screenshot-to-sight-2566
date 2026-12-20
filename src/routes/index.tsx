@@ -60,11 +60,11 @@ function Home() {
     const value = leadInputValue.trim();
     if (!value) { setLeadError('Preencha este campo para continuar.'); return; }
     if (leadStep === 6) {
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(value)) { setLeadError('Informe um e-mail válido.'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { setLeadError('Informe um e-mail válido.'); return; }
       void handleLeadSubmit();
       return;
     }
-    if (leadStep === 5 && value.replace(/\\D/g, '').length < 10) { setLeadError('Informe um WhatsApp com DDD.'); return; }
+    if (leadStep === 5 && value.replace(/\D/g, '').length < 10) { setLeadError('Informe um WhatsApp com DDD.'); return; }
     setLeadError('');
     setLeadDirection(1);
     setLeadStep(step => Math.min(step + 1, 6));
@@ -111,12 +111,11 @@ function Home() {
     <section className="brands-section" aria-label="Marcas compatíveis"><div className="container brands-heading"><span>PROTEÇÃO QUE ACOMPANHA SUA ESCOLHA</span>{hydrated && <button className="carousel-toggle" onClick={() => setPaused(!paused)} aria-label={paused ? 'Reproduzir carrossel de marcas' : 'Pausar carrossel de marcas'}>{paused ? <Play size={12}/> : <Pause size={12}/>}</button>}</div><div className="marquee"><div className={`marquee-track ${paused ? 'is-paused' : ''}`}>{[0, 1].map(copy => <div className="brand-set" key={copy} aria-hidden={copy === 1}>{brands.map((brand, i) => <span className={`manufacturer manufacturer-${i % 4}`} key={brand}>{brand}</span>)}</div>)}</div></div><p>Para motos elétricas, scooters, e-bikes e outros autopropelidos.</p></section>
     <section id="ecossistema" className="section ecosystem container"><div className="section-heading centered"><span className="eyebrow"><span className="tiny-line"/> MUITO ALÉM DA PROTEÇÃO</span><h2>Três soluções.<br className="mobile-break"/> Uma só tranquilidade.</h2><p>Um ecossistema inteligente para proteger seu veículo,<br className="desktop-break"/> identificar seu patrimônio e acompanhar você.</p></div><div className="ecosystem-grid"><a href="#protecao" className="ecosystem-card"><div className="icon-box"><ShieldCheck/></div><span className="card-number">01 / PROTEGER</span><h3>{vellar.protectionName}</h3><p>Proteção patrimonial pensada para a sua mobilidade elétrica.</p><span className="card-link">Mais segurança no caminho <ArrowUpRight size={18}/></span></a><a href="#vacina" className="ecosystem-card featured"><div className="icon-box"><Fingerprint/></div><span className="card-number">02 / IDENTIFICAR</span><h3>{vellar.vaccineName}</h3><p>Tecnologia que dá ao seu veículo uma identidade única e verificável.</p><span className="card-link">Inteligência contra o furto <ArrowUpRight size={18}/></span></a><a href="#consulta" className="ecosystem-card"><div className="icon-box"><QrCode/></div><span className="card-number">03 / CONSULTAR</span><h3>{vellar.consultationName}</h3><p>Identificação e situação cadastral acessíveis por um QR Code.</p><span className="card-link">Transparência em cada consulta <ArrowUpRight size={18}/></span></a></div></section>
     <section id="interesse" className="section lead-section">
-      <div className="container lead-layout">
-        <div className="lead-intro">
+      <div className="container">
+        <div className="lead-heading">
           <span className="eyebrow"><span className="tiny-line"/> DIAGNÓSTICO INICIAL</span>
-          <h2>Encontre a proteção ideal para <span>seu veículo.</span></h2>
-          <p>Responda algumas perguntas rápidas. Nossa equipe verifica a disponibilidade e entra em contato com você.</p>
-          <div className="lead-assurance"><ShieldCheck size={18}/><span><strong>Uma etapa rápida e segura.</strong>Atendimento consultivo, sem compromisso.</span></div>
+          <h2>Inicie sua <span>análise</span></h2>
+          <p>Uma etapa rápida e segura para encontrar a proteção ideal para seu veículo.</p>
         </div>
         <div className="lead-card">
           {leadStatus === 'success' ? <div className="lead-success" role="status"><div className="lead-success-icon"><Check size={28}/></div><span className="eyebrow">CONCLUÍDO</span><h3>Solicitação recebida, {lead.name.split(' ')[0] || 'tudo certo'}.</h3><p>Nossa equipe poderá entrar em contato pelo WhatsApp informado para apresentar as opções de proteção.</p><div className="lead-summary-chips"><span>{lead.vehicleType}</span><span>{lead.brand}</span><span>{lead.city}</span></div></div> : <div className="lead-wizard">
@@ -126,9 +125,9 @@ function Home() {
             <div className="lead-step-content" key={leadStep} data-direction={leadDirection}>
               {leadStep === 0 && <><h3>Qual veículo você deseja proteger?</h3><div className="lead-options">{['Moto elétrica', 'Scooter elétrica', 'E-bike', 'Outro autopropelido'].map(option => <button type="button" key={option} className="lead-option" onClick={() => advanceLead(option)}><span>{option}</span><ArrowRight size={16}/></button>)}</div></>}
               {leadStep > 0 && <form className="lead-text-step" onSubmit={handleLeadStep}>
-                <h3>{['', 'Qual a marca do seu veículo?', 'Qual o modelo e ano?', 'Em qual cidade você utiliza o veículo?', 'Como podemos te chamar?', 'Qual seu WhatsApp?', 'Qual seu melhor e-mail?'][leadStep]}</h3>
-                {leadStep === 5 && <p>Vamos usar esse número para retornar sua solicitação.</p>}
-                <input autoFocus required type={leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'text'} inputMode={leadStep === 2 ? 'text' : leadStep === 3 ? 'text' : leadStep === 5 ? 'tel' : undefined} autoComplete={leadStep === 4 ? 'name' : leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'off'} value={leadInputValue} onChange={event => updateLead(leadField, event.target.value)} placeholder={['','Ex.: Honda, Hitway, Watts...','Ex.: FX6 — 2026','Cidade / UF','Seu nome completo','(11) 99999-9999','voce@email.com'][leadStep]} />
+                <h3>{['', 'Qual a marca e o modelo do seu veículo?', 'Qual o ano do veículo?', 'Em qual cidade você utiliza o veículo?', 'Como podemos te chamar?', 'Qual seu WhatsApp?', 'Qual seu melhor e-mail?'][leadStep]}</h3>
+                {leadStep === 5 && <p>O retorno da solicitação será feito por este número.</p>}
+                <input autoFocus required type={leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'text'} autoComplete={leadStep === 4 ? 'name' : leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'off'} value={leadInputValue} onChange={event => updateLead(leadField, event.target.value)} placeholder={['','Ex.: Hitway FX6, Watts W125...','Ex.: 2026','Cidade / UF','Seu nome completo','(11) 99999-9999','voce@email.com'][leadStep]} />
                 {leadStep === 6 && <label className="lead-consent"><input type="checkbox" checked={lead.consent} onChange={event => updateLead('consent', event.target.checked)}/><span>Autorizo a VELLAR a utilizar meus dados para analisar esta solicitação e entrar em contato, conforme a legislação de proteção de dados.</span></label>}
                 {leadError && <p className="lead-error" role="alert">{leadError}</p>}
                 <button type="submit" className="button lead-next" disabled={leadStatus === 'sending' || (leadStep === 6 && !lead.consent)}>{leadStep === 6 ? (leadStatus === 'sending' ? 'Enviando...' : 'Enviar solicitação') : 'Continuar'} <ArrowRight size={16}/></button>
