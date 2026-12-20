@@ -818,3 +818,5 @@ h1, h2, h3, p, a, button, span {
 @media(min-width:761px) { .consultation-page .portal-main { padding-top:112px; } }
 @media(max-width:760px) { .consultation-page .portal-main { padding-top:92px; } }
 @media(max-width:420px) { .consultation-page .portal-main { padding-top:88px; } }
+
+.protect-plus { color: var(--primary); }
