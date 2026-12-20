@@ -53,6 +53,7 @@ export function ConsultationPage({ initialCode = '' }: { initialCode?: string })
 }
 
 export function LoginPage() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [notice, setNotice] = useState(false);
@@ -61,7 +62,15 @@ export function LoginPage() {
     setNotice(true);
   };
   return <main className="login-page">
-    <header className="floating-nav login-island"><Link to="/" aria-label="Vellar — início"><Brand/></Link></header>
+    <header className="floating-nav">
+      <Link to="/" aria-label="Vellar — início"><Brand/></Link>
+      <nav aria-label="Navegação principal" className={menuOpen ? 'nav-links is-open' : 'nav-links'}>
+        {['/#protecao', '/#vacina', '/#consulta', '/#como-funciona', '/#sobre'].map((href, index) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{['Protect+', 'Vacina Antifurto', 'Vellar ID', 'Como funciona', 'Sobre'][index] === 'Protect+' ? <>Protect<span className="protect-plus">+</span></> : ['Protect+', 'Vacina Antifurto', 'Vellar ID', 'Como funciona', 'Sobre'][index]}</a>)}
+        <a href="/login" className="nav-member-link"><LogIn size={15}/> Área do associado</a>
+      </nav>
+      <a href="/" className="button nav-cta">Conheça a Vellar <ArrowUpRight size={15}/></a>
+      <button className="menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button>
+    </header>
     <section className="login-content" aria-labelledby="login-title">
       <h1 id="login-title">Acesse sua conta</h1>
       <form className="login-form" onSubmit={handleSubmit}>
