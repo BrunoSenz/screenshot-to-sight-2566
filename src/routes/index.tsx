@@ -39,11 +39,16 @@ function Home() {
   const [leadStatus, setLeadStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [leadError, setLeadError] = useState('');
   const [leadDirection, setLeadDirection] = useState<1 | -1>(1);
+  const [municipalities, setMunicipalities] = useState<{ name: string; state: string }[]>([]);
+  const [customVehicle, setCustomVehicle] = useState(false);
   const [lead, setLead] = useState({ vehicleType: '', brand: '', model: '', year: '', city: '', state: '', name: '', whatsapp: '', email: '', consent: false });
   const updateLead = (field: keyof typeof lead, value: string | boolean) => setLead(current => ({ ...current, [field]: value }));
   const leadFields = ['vehicleType', 'brand', 'year', 'city', 'name', 'whatsapp', 'email'] as const;
   const leadField = leadFields[leadStep];
   const leadInputValue = leadField ? String(lead[leadField] || '') : '';
+  const vehicleModels: Record<string, string[]> = { HITWAY: ['FX6', 'BK6S', 'H5'], SHINERAY: ['SE1', 'SE2', 'PT3'], VOLTZ: ['EV1', 'EVS', 'EVS Work'], WATTS: ['W125', 'W160', 'W-Trail'], TAILG: ['T1', 'T2', 'T3'], NIU: ['NQi', 'MQi', 'UQi'], YADEA: ['G5', 'G6', 'C1S'], CALOI: ['E-Vibe', 'E-Vibe City Tour'], SENSE: ['Move', 'Easy', 'Impuls'], XIAOMI: ['Mi Electric Scooter', 'Electric Scooter 4'] };
+  const years = Array.from({ length: new Date().getFullYear() - 2000 + 2 }, (_, index) => String(new Date().getFullYear() + 1 - index));
+  useEffect(() => { fetch('https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome').then(response => response.ok ? response.json() : []).then((items: { nome: string; microrregiao?: { mesorregiao?: { UF?: { sigla?: string } } } }[]) => setMunicipalities(items.map(item => ({ name: item.nome, state: item.microrregiao?.mesorregiao?.UF?.sigla || '' })).filter(item => item.state))).catch(() => setMunicipalities([])); }, []);
   const advanceLead = (value?: string) => {
     if (leadStep === 0 && value) updateLead('vehicleType', value);
     setLeadError('');
@@ -58,7 +63,7 @@ function Home() {
   const handleLeadStep = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const value = leadInputValue.trim();
-    if (!value) { setLeadError('Preencha este campo para continuar.'); return; }
+    if (!value || (leadStep === 1 && (!lead.brand || (!lead.model && !customVehicle)))) { setLeadError('Selecione a marca e o modelo para continuar.'); return; }
     if (leadStep === 6) {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) { setLeadError('Informe um e-mail válido.'); return; }
       void handleLeadSubmit();
@@ -79,7 +84,7 @@ function Home() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           Tipo_de_veiculo: lead.vehicleType,
-          Marca_e_modelo: lead.brand,
+          Marca_e_modelo: [lead.brand, lead.model].filter(Boolean).join(' '),
           Ano: lead.year,
           Cidade_e_estado: lead.city,
           Nome: lead.name,
@@ -118,7 +123,7 @@ function Home() {
           <p>Uma etapa rápida e segura para encontrar a proteção ideal para seu veículo.</p>
         </div>
         <div className="lead-card">
-          {leadStatus === 'success' ? <div className="lead-success" role="status"><div className="lead-success-icon"><Check size={28}/></div><span className="eyebrow">CONCLUÍDO</span><h3>Solicitação recebida, {lead.name.split(' ')[0] || 'tudo certo'}.</h3><p>Nossa equipe poderá entrar em contato pelo WhatsApp informado para apresentar as opções de proteção.</p><div className="lead-summary-chips"><span>{lead.vehicleType}</span><span>{lead.brand}</span><span>{lead.city}</span></div></div> : <div className="lead-wizard">
+          {leadStatus === 'success' ? <div className="lead-success" role="status"><div className="lead-success-icon"><Check size={28}/></div><span className="eyebrow">CONCLUÍDO</span><h3>Solicitação recebida, {lead.name.split(' ')[0] || 'tudo certo'}.</h3><p>Nossa equipe poderá entrar em contato pelo WhatsApp informado para apresentar as opções de proteção.</p><div className="lead-summary-chips"><span>{lead.vehicleType}</span><span>{[lead.brand, lead.model].filter(Boolean).join(' ')}</span><span>{lead.city}</span></div></div> : <div className="lead-wizard">
             <div className="lead-wizard-head"><button type="button" onClick={goBackLead} disabled={leadStep === 0} className="lead-back"><ArrowLeft size={13}/> Voltar</button><span>{leadStep === 6 ? 'Etapa 7 de 7' : `Etapa ${leadStep + 1} de 7`}</span></div>
             <div className="lead-progress"><span style={{ width: `${((leadStep + 1) / 7) * 100}%` }}/></div>
             <div className="lead-summary-chips">{[lead.vehicleType, lead.brand, lead.year, lead.city].filter(Boolean).map(item => <span key={item}><Check size={11}/>{item}</span>)}</div>
@@ -127,7 +132,13 @@ function Home() {
               {leadStep > 0 && <form className="lead-text-step" onSubmit={handleLeadStep}>
                 <h3>{['', 'Qual a marca e o modelo do seu veículo?', 'Qual o ano do veículo?', 'Em qual cidade você utiliza o veículo?', 'Como podemos te chamar?', 'Qual seu WhatsApp?', 'Qual seu melhor e-mail?'][leadStep]}</h3>
                 {leadStep === 5 && <p>O retorno da solicitação será feito por este número.</p>}
-                <input autoFocus required type={leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'text'} autoComplete={leadStep === 4 ? 'name' : leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'off'} value={leadInputValue} onChange={event => updateLead(leadField, event.target.value)} placeholder={['','Ex.: Hitway FX6, Watts W125...','Ex.: 2026','Cidade / UF','Seu nome completo','(11) 99999-9999','voce@email.com'][leadStep]} />
+                {leadStep === 1 && <>
+                  <label className="lead-field-label">Marca<select required value={lead.brand} onChange={event => { updateLead('brand', event.target.value); updateLead('model', ''); setCustomVehicle(event.target.value === 'Outra marca'); }}><option value="">Selecione a marca</option>{brands.map(brand => <option key={brand} value={brand}>{brand}</option>)}<option value="Outra marca">Outra marca</option></select></label>
+                  {customVehicle ? <input required autoFocus value={lead.brand} onChange={event => updateLead('brand', event.target.value)} placeholder="Digite a marca do veículo" /> : <label className="lead-field-label">Modelo<select required value={lead.model} onChange={event => updateLead('model', event.target.value)} disabled={!lead.brand}><option value="">Selecione o modelo</option>{(vehicleModels[lead.brand] || ['Outro modelo']).map(model => <option key={model} value={model}>{model}</option>)}<option value="Outro modelo">Outro modelo</option></select></label>}
+                </>}
+                {leadStep === 2 && <label className="lead-field-label">Ano<select required value={lead.year} onChange={event => updateLead('year', event.target.value)}><option value="">Selecione o ano</option>{years.map(year => <option key={year} value={year}>{year}</option>)}</select></label>}
+                {leadStep === 3 && <label className="lead-field-label">Cidade / UF<input autoFocus required list="vellar-municipalities" value={lead.city} onChange={event => updateLead('city', event.target.value)} placeholder="Digite para buscar sua cidade" /><datalist id="vellar-municipalities">{municipalities.map(city => <option key={city.name + city.state} value={city.name + ' - ' + city.state} />)}</datalist><small>{municipalities.length ? 'Digite o nome e selecione sua cidade.' : 'Digite sua cidade e UF.'}</small></label>}
+                {![1,2,3].includes(leadStep) && <input autoFocus required type={leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'text'} autoComplete={leadStep === 4 ? 'name' : leadStep === 5 ? 'tel' : leadStep === 6 ? 'email' : 'off'} value={leadInputValue} onChange={event => updateLead(leadField, event.target.value)} placeholder={['','','','','Seu nome completo','(11) 99999-9999','voce@email.com'][leadStep]} />}
                 {leadStep === 6 && <label className="lead-consent"><input type="checkbox" checked={lead.consent} onChange={event => updateLead('consent', event.target.checked)}/><span>Autorizo a VELLAR a utilizar meus dados para analisar esta solicitação e entrar em contato, conforme a legislação de proteção de dados.</span></label>}
                 {leadError && <p className="lead-error" role="alert">{leadError}</p>}
                 <button type="submit" className="button lead-next" disabled={leadStatus === 'sending' || (leadStep === 6 && !lead.consent)}>{leadStep === 6 ? (leadStatus === 'sending' ? 'Enviando...' : 'Enviar solicitação') : 'Continuar'} <ArrowRight size={16}/></button>
