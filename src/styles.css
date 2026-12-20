@@ -350,10 +350,11 @@ h1, h2, h3, p, a, button, span {
 .lead-section {
   position: relative;
   overflow: hidden;
+  padding-block: 76px;
   background: #ffffff;
   border-block: 1px solid #e7ebe8;
 }
-.lead-heading { max-width: 720px; margin: 0 auto 38px; padding: 0; background: transparent; text-align: center; }
+.lead-heading { max-width: 720px; margin: 0 auto 32px; padding: 0; background: transparent; text-align: center; }
 .lead-heading .eyebrow { color: #59645d; }
 .lead-heading h2 { margin: 12px 0 10px; color: #151a17; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.055em; }
 .lead-heading h2 span { color: var(--primary); }
@@ -367,7 +368,7 @@ h1, h2, h3, p, a, button, span {
   border: 1px solid var(--border);
   border-radius: 24px;
   background: linear-gradient(180deg, oklch(.13 .008 150 / .98), oklch(.105 .005 150 / .98));
-  box-shadow: 0 40px 100px -40px oklch(0 0 0 / .65), inset 0 1px 0 oklch(1 0 0 / .05);
+  box-shadow: 0 24px 64px -36px rgba(15, 25, 18, .42), 0 4px 14px rgba(15, 25, 18, .08), inset 0 1px 0 oklch(1 0 0 / .05);
 }
 .lead-wizard {
   min-height: 420px;
@@ -428,7 +429,8 @@ h1, h2, h3, p, a, button, span {
 .lead-success>p { max-width:420px; color:oklch(1 0 0 / .62); font-size:12px; line-height:1.8; }
 .lead-success .lead-summary-chips { justify-content:center; margin-top:16px; }
 @media(max-width:600px) {
-  .lead-heading { margin-bottom:26px; }
+  .lead-section { padding-block: 58px; }
+  .lead-heading { margin-bottom:24px; }
   .lead-heading h2 { font-size:34px; }
   .lead-heading>p { max-width:340px; margin-inline:auto; font-size:11px; }
   .lead-card { min-height:430px; padding:6px; border-radius:19px; }
