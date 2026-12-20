@@ -1066,3 +1066,91 @@ h1, h2, h3, p, a, button, span {
 @media(prefers-reduced-motion:reduce) {
   .protect-support-item,.protect-bundle-item { transition:none; }
 }
+
+
+/* Protect+ photo belongs to the Vaccine Antifurto feature, not the coverage card */
+.protect-main-image { display:none; }
+.protect-main-coverage::before {
+  background:linear-gradient(145deg,rgba(9,225,56,.10),transparent 54%),linear-gradient(0deg,rgba(0,0,0,.12),transparent 60%);
+}
+.vaccine-photo-scene { min-height:390px; perspective:1100px; }
+.vaccine-photo-card {
+  position:relative;
+  isolation:isolate;
+  width:min(100%,470px);
+  height:330px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.19);
+  border-radius:18px;
+  background:#101511;
+  transform:rotateY(-7deg) rotateX(2deg);
+  box-shadow:0 30px 60px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.16);
+}
+.vaccine-photo-card::after {
+  content:"";
+  position:absolute;
+  z-index:3;
+  inset:0;
+  border-radius:inherit;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -30px 50px rgba(0,0,0,.24);
+  pointer-events:none;
+}
+.vaccine-photo-card>img {
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  object-fit:cover;
+  object-position:center 54%;
+  transform:scale(1.04);
+}
+.vaccine-photo-shade {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:linear-gradient(180deg,rgba(5,10,7,.7),transparent 35%,transparent 48%,rgba(5,10,7,.83));
+}
+.vaccine-photo-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:21px 22px;
+  color:#fff;
+}
+.vaccine-photo-top span { display:flex; align-items:center; gap:8px; font-size:8px; font-weight:700; letter-spacing:1.3px; }
+.vaccine-photo-top span svg,.vaccine-photo-top>svg { color:#09e138; filter:drop-shadow(0 2px 8px rgba(0,0,0,.65)); }
+.vaccine-photo-caption {
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:20px;
+  display:grid;
+  gap:5px;
+  color:#fff;
+  text-shadow:0 2px 12px rgba(0,0,0,.7);
+}
+.vaccine-photo-caption strong { font-size:17px; font-weight:650; letter-spacing:-.45px; }
+.vaccine-photo-caption span { color:rgba(255,255,255,.78); font-size:10px; line-height:1.5; }
+.vaccine-photo-scene .identifier-tag {
+  right:-2px;
+  bottom:33px;
+  z-index:4;
+}
+@media(max-width:760px) {
+  .vaccine-photo-scene { min-height:300px; padding:0 2px 12px; }
+  .vaccine-photo-card {
+    width:100%;
+    height:255px;
+    border-radius:15px;
+    transform:none;
+  }
+  .vaccine-photo-card>img { object-position:center 52%; }
+  .vaccine-photo-top { padding:16px; }
+  .vaccine-photo-caption { left:16px; right:16px; bottom:16px; }
+  .vaccine-photo-caption strong { font-size:14px; }
+  .vaccine-photo-caption span { font-size:9px; max-width:260px; }
+  .vaccine-photo-scene .identifier-tag { right:0; bottom:0; }
+  .vaccine-photo-scene .visual-caption { bottom:-7px; }
+}
