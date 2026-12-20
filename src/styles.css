@@ -1225,3 +1225,43 @@ h1, h2, h3, p, a, button, span {
     font-size: 10px;
   }
 }
+
+
+/* Integrated Protect+ resources: Vaccine Antifurto and Vellar ID */
+.vaccine-integrated-section { padding-block:76px; }
+.vaccine-integrated-heading { max-width:680px; margin-bottom:42px; }
+.vaccine-integrated-heading h2 { margin-top:17px; }
+.vaccine-integrated-heading h2 span { color:var(--primary); }
+.vaccine-integrated-heading p { max-width:560px; color:var(--muted-foreground); font-size:12px; line-height:1.85; }
+.vaccine-integrated-layout { align-items:center; }
+.vaccine-id-included {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:34px;
+  padding:19px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.vaccine-id-mark { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(9,225,56,.22); border-radius:10px; color:var(--primary); background:rgba(9,225,56,.07); }
+.vaccine-id-copy { display:grid; gap:4px; min-width:0; }
+.vaccine-id-copy small { color:var(--muted-foreground); font-size:8px; letter-spacing:1px; }
+.vaccine-id-copy strong { font-size:15px; font-weight:600; }
+.vaccine-id-copy em { color:var(--muted-foreground); font-size:10px; line-height:1.5; font-style:normal; }
+.vaccine-id-link { display:inline-flex; align-items:center; gap:7px; margin-left:auto; color:var(--foreground); font-size:10px; white-space:nowrap; }
+.vaccine-id-link svg { color:var(--primary); }
+@media(max-width:760px) {
+  .vaccine-integrated-section { padding-block:58px 52px; }
+  .vaccine-integrated-heading { margin-bottom:28px; }
+  .vaccine-integrated-heading h2 { font-size:32px; }
+  .vaccine-integrated-heading p { font-size:11px; }
+  .vaccine-integrated-layout { gap:18px; }
+  .vaccine-integrated-layout .feature-copy>p { font-size:11px; }
+  .vaccine-integrated-layout .feature-list { margin:20px 0 0; gap:12px; }
+  .vaccine-integrated-layout .feature-list li { font-size:10px; line-height:1.65; }
+  .vaccine-id-included { gap:11px; margin-top:24px; padding:15px 0; }
+  .vaccine-id-mark { flex-basis:36px; width:36px; height:36px; }
+  .vaccine-id-copy strong { font-size:13px; }
+  .vaccine-id-copy em { font-size:9px; }
+  .vaccine-id-link { font-size:9px; gap:4px; }
+}
