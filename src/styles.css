@@ -1069,7 +1069,7 @@ h1, h2, h3, p, a, button, span {
 
 
 /* Protect+ photo belongs to the Vaccine Antifurto feature, not the coverage card */
-.protect-main-image { display:none; }
+.protect-main-image { display:block; opacity:.78; object-position:58% 48%; }
 .protect-main-coverage::before {
   background:linear-gradient(145deg,rgba(9,225,56,.10),transparent 54%),linear-gradient(0deg,rgba(0,0,0,.12),transparent 60%);
 }
