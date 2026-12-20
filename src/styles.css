@@ -457,5 +457,5 @@ h1, h2, h3, p, a, button, span {
 /* Official VELLAR mark and wordmark aligned inside the navigation capsule */
 .brand { font-family:'Inter',sans-serif; font-weight:750; display:inline-flex; align-items:center; line-height:1; }
 .floating-nav > a { display:flex; align-items:center; }
-.brand-mark { display:block; width:1.35em; height:1.35em; flex:0 0 auto; align-self:center; object-fit:contain; }
-.brand-small .brand-mark { width:1.35em; height:1.35em; }
+.brand-mark { display:block; width:1.5em; height:1.5em; flex:0 0 auto; align-self:center; object-fit:contain; }
+.brand-small .brand-mark { width:1.5em; height:1.5em; }
