@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Battery, Check, CheckCheck, ChevronRight, CircleCheck, Fingerprint, Menu, Pause, Play, QrCode, ScanLine, Shield, ShieldCheck, Sparkles, Truck, X, Zap } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -50,7 +50,7 @@ function Home() {
     setLeadError('');
     setLeadStep(step => Math.min(step + 1, 4));
   };
-  const handleLeadSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleLeadSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!lead.consent) { setLeadError('É necessário autorizar o contato para enviar seus dados.'); return; }
     setLeadStatus('sending');
@@ -112,7 +112,6 @@ function Home() {
             {leadStep === 3 && <div className="lead-step" key="contact"><span className="lead-kicker">04 — SEUS DADOS</span><h3>Como podemos falar com você?</h3><p>Usaremos esses dados somente para responder sua solicitação.</p><div className="lead-fields"><label>Nome<input required autoComplete="name" value={lead.name} onChange={event => updateLead('name', event.target.value)} placeholder="Seu nome"/></label><label>WhatsApp<input required type="tel" autoComplete="tel" value={lead.whatsapp} onChange={event => updateLead('whatsapp', event.target.value)} placeholder="(11) 99999-9999"/></label><label>E-mail<input required type="email" autoComplete="email" value={lead.email} onChange={event => updateLead('email', event.target.value)} placeholder="voce@email.com"/></label></div></div>}
             {leadStep === 4 && <div className="lead-step" key="review"><span className="lead-kicker">05 — CONFIRMAÇÃO</span><h3>Confira seus dados.</h3><p>Verifique as informações antes de enviar.</p><div className="lead-review"><div><span>Veículo</span><strong>{lead.vehicleType} · {lead.brand} {lead.model} ({lead.year})</strong></div><div><span>Localização</span><strong>{lead.city} / {lead.state}</strong></div><div><span>Contato</span><strong>{lead.name} · {lead.whatsapp}</strong><strong>{lead.email}</strong></div></div><label className="lead-consent"><input type="checkbox" checked={lead.consent} onChange={event => updateLead('consent', event.target.checked)}/><span>Autorizo a VELLAR a utilizar os dados informados para analisar minha solicitação e entrar em contato. Li e concordo com o uso dos dados para essa finalidade, conforme a legislação de proteção de dados.</span></label></div>}
             {leadError && <p className="lead-error" role="alert">{leadError}</p>}
-            {leadStatus === 'error' && <p className="lead-error">O envio não foi concluído. Você pode tentar novamente.</p>}
             <div className="lead-actions">{leadStep > 0 && <button type="button" className="lead-back" onClick={() => { setLeadStep(step => step - 1); setLeadError(''); }}>Voltar</button>}{leadStep < 4 ? <button type="button" className="button lead-next" onClick={nextLeadStep}>Continuar <ArrowRight size={16}/></button> : <button type="submit" className="button lead-next" disabled={leadStatus === 'sending' || !lead.consent}>{leadStatus === 'sending' ? 'Enviando...' : 'Enviar solicitação'} <ArrowUpRight size={16}/></button>}</div>
             <p className="lead-privacy">Não solicitamos CPF, placa ou documentos nesta etapa.</p>
           </form>}
