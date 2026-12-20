@@ -452,3 +452,8 @@ h1, h2, h3, p, a, button, span {
 .lead-field-label select:disabled { opacity:.45; }
 .lead-field-label small { color:oklch(1 0 0 / .42); font-size:10px; }
 .lead-field-label option { background:#171b18; color:white; }
+
+
+/* Official VELLAR mark reused from the Consultoria brand */
+.brand-mark { display:block; width:1.55em; height:1.55em; flex:0 0 auto; object-fit:contain; }
+.brand-small .brand-mark { width:1.35em; height:1.35em; }
