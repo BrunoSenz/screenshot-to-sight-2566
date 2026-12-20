@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState, type FormEvent } from 'react';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Battery, Check, CheckCheck, ChevronRight, CircleCheck, Fingerprint, LogIn, Menu, Pause, Play, QrCode, ScanLine, Shield, ShieldCheck, Sparkles, Truck, X, Zap } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Battery, BatteryCharging, Bike, Check, CheckCheck, ChevronRight, CircleCheck, CircleHelp, Fingerprint, LogIn, Menu, Pause, Play, QrCode, ScanLine, Shield, ShieldCheck, Sparkles, Truck, X, Zap } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Brand, PhoneVisual, VaccineVisual } from '@/components/vellar-visuals';
@@ -159,7 +159,7 @@ function Home() {
             <div className="lead-progress"><span style={{ width: `${((leadStep + 1) / 7) * 100}%` }}/></div>
             <div className="lead-summary-chips">{[lead.vehicleType, lead.brand, lead.year, lead.city].filter(Boolean).map(item => <span key={item}><Check size={11}/>{item}</span>)}</div>
             <div className="lead-step-content" key={leadStep} data-direction={leadDirection}>
-              {leadStep === 0 && <><h3>Qual veículo você deseja proteger?</h3><div className="lead-options">{['Moto elétrica', 'Scooter elétrica', 'E-bike', 'Outro autopropelido'].map(option => <button type="button" key={option} className="lead-option" onClick={() => advanceLead(option)}><span>{option}</span><ArrowRight size={16}/></button>)}</div></>}
+              {leadStep === 0 && <><h3>Qual veículo você deseja proteger?</h3><div className="lead-options">{[{ label: 'Moto elétrica', icon: Bike }, { label: 'Scooter elétrica', icon: Zap }, { label: 'E-bike', icon: BatteryCharging }, { label: 'Outro autopropelido', icon: CircleHelp }].map(({ label, icon: Icon }) => <button type="button" key={label} className="lead-option" onClick={() => advanceLead(label)}><Icon className="lead-option-icon" size={25} strokeWidth={1.8}/><span className="lead-option-label">{label}</span></button>)}</div></>}
               {leadStep > 0 && <form className="lead-text-step" onSubmit={handleLeadStep}>
                 <h3>{['', 'Qual a marca e o modelo do seu veículo?', 'Qual o ano do veículo?', 'Em qual cidade você utiliza o veículo?', 'Como podemos te chamar?', 'Qual seu WhatsApp?', 'Qual seu melhor e-mail?'][leadStep]}</h3>
                 {leadStep === 5 && <p>O retorno da solicitação será feito por este número.</p>}
