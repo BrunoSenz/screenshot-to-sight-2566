@@ -5,7 +5,7 @@ export const vellar = {
   consultationName: 'VELLAR Consulta',
   whatsapp: '5511920058322',
 };
-export const brands = ['HITWAY', 'SHINERAY', 'VOLTZ', 'WATTS', 'TAILG', 'NIU', 'YADEA', 'CALOI', 'SENSE', 'XIAOMI'];
+export const brands = ['GOO', 'HITWAY', 'SHINERAY', 'VOLTZ', 'WATTS', 'TAILG', 'NIU', 'YADEA', 'CALOI', 'SENSE', 'XIAOMI'];
 export const faqs = [
   { question: 'Quais veículos podem contar com a VELLAR?', answer: 'A VELLAR atende veículos de mobilidade elétrica, como motos, scooters e e-bikes. Para saber se o seu modelo pode participar, envie os dados do veículo e nossa equipe confirma a elegibilidade.' },
   { question: 'O que é a Vacina Antifurto?', answer: 'É um conjunto de identificadores e selos instalados no veículo e nos componentes indicados. Eles ajudam a reconhecer o veículo e verificar se os selos permanecem íntegros, contribuindo para a prevenção e o controle antifurto.' },
