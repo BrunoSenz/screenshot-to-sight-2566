@@ -60,21 +60,18 @@ export function LoginPage() {
     event.preventDefault();
     setNotice(true);
   };
-  return <PortalShell eyebrow="ÁREA DO ASSOCIADO" title={<>Sua proteção.<br/><span>Sempre por perto.</span></>} description="Acesse sua área exclusiva para acompanhar as informações relacionadas à sua proteção Vellar.">
-    <section className="portal-panel login-panel">
-      <div className="portal-panel-icon"><LockKeyhole size={22}/></div>
-      <span className="portal-kicker">ACESSO SEGURO</span>
-      <h2>Entre na sua conta</h2>
-      <p>Use os dados de acesso cadastrados com a Vellar.</p>
-      <form className="portal-form" onSubmit={handleSubmit}>
+  return <main className="login-page">
+    <header className="floating-nav login-island"><Link to="/" aria-label="Vellar — início"><Brand/></Link></header>
+    <section className="login-content" aria-labelledby="login-title">
+      <h1 id="login-title">Acesse sua conta</h1>
+      <form className="login-form" onSubmit={handleSubmit}>
         <label htmlFor="member-email">E-mail</label>
-        <input id="member-email" className="portal-text-input" type="email" autoComplete="username" placeholder="voce@email.com" value={email} onChange={event => { setEmail(event.target.value); setNotice(false); }} required/>
+        <input id="member-email" type="email" autoComplete="username" placeholder="voce@email.com" value={email} onChange={event => { setEmail(event.target.value); setNotice(false); }} required/>
         <label htmlFor="member-password">Senha</label>
-        <input id="member-password" className="portal-text-input" type="password" autoComplete="current-password" placeholder="Digite sua senha" value={password} onChange={event => { setPassword(event.target.value); setNotice(false); }} required/>
-        <button className="portal-submit" type="submit">Entrar na área do associado <ArrowRight size={17}/></button>
+        <input id="member-password" type="password" autoComplete="current-password" placeholder="Sua senha" value={password} onChange={event => { setPassword(event.target.value); setNotice(false); }} required/>
+        <button className="login-submit" type="submit">Entrar</button>
       </form>
-      {notice && <div className="portal-notice" role="status"><HelpCircle size={17}/><span><strong>Acesso em implantação</strong>A interface está pronta, mas a autenticação será ativada junto com o sistema de associados. Nenhum dado foi enviado ou validado.</span></div>}
-      <div className="portal-login-help"><LockKeyhole size={14}/><span>Se ainda não possui acesso, aguarde as orientações da equipe Vellar.</span></div>
+      {notice && <p className="login-notice" role="status">A autenticação ainda está em implantação. Nenhum dado foi enviado.</p>}
     </section>
-  </PortalShell>;
+  </main>;
 }
