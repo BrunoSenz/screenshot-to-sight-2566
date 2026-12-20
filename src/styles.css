@@ -1227,41 +1227,33 @@ h1, h2, h3, p, a, button, span {
 }
 
 
-/* Integrated Protect+ resources: Vaccine Antifurto and Vellar ID */
-.vaccine-integrated-section { padding-block:76px; }
-.vaccine-integrated-heading { max-width:680px; margin-bottom:42px; }
-.vaccine-integrated-heading h2 { margin-top:17px; }
-.vaccine-integrated-heading h2 span { color:var(--primary); }
-.vaccine-integrated-heading p { max-width:560px; color:var(--muted-foreground); font-size:12px; line-height:1.85; }
-.vaccine-integrated-layout { align-items:center; }
-.vaccine-id-included {
-  display:flex;
-  align-items:center;
-  gap:16px;
-  margin-top:34px;
-  padding:19px 0;
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
-}
-.vaccine-id-mark { flex:0 0 42px; width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(9,225,56,.22); border-radius:10px; color:var(--primary); background:rgba(9,225,56,.07); }
-.vaccine-id-copy { display:grid; gap:4px; min-width:0; }
-.vaccine-id-copy small { color:var(--muted-foreground); font-size:8px; letter-spacing:1px; }
-.vaccine-id-copy strong { font-size:15px; font-weight:600; }
-.vaccine-id-copy em { color:var(--muted-foreground); font-size:10px; line-height:1.5; font-style:normal; }
-.vaccine-id-link { display:inline-flex; align-items:center; gap:7px; margin-left:auto; color:var(--foreground); font-size:10px; white-space:nowrap; }
-.vaccine-id-link svg { color:var(--primary); }
+/* Simplified included resources section */
+.vaccine-integrated-section { padding-block:72px; background:#fff; color:#171b18; }
+.vaccine-simple-heading { max-width:650px; margin:0 0 34px; }
+.vaccine-simple-heading .eyebrow { color:#168c35; }
+.vaccine-simple-heading h2 { margin:16px 0 12px; color:#171b18; font-size:clamp(34px,5vw,48px); line-height:1.06; letter-spacing:-.055em; font-weight:650; }
+.vaccine-simple-heading h2 span { color:#159b3b; }
+.vaccine-simple-heading p { max-width:490px; margin:0; color:#626b64; font-size:13px; line-height:1.75; }
+.vaccine-simple-layout { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(260px,.72fr); gap:clamp(28px,6vw,76px); align-items:center; }
+.vaccine-simple-layout .vaccine-photo-scene { min-height:0; padding:0; }
+.vaccine-simple-layout .vaccine-photo-card { width:100%; max-width:none; height:350px; border-radius:14px; transform:none; box-shadow:0 18px 38px rgba(20,35,24,.16); }
+.vaccine-simple-layout .vaccine-photo-info { display:none; }
+.vaccine-simple-copy { max-width:390px; }
+.vaccine-simple-copy .eyebrow { color:#168c35; }
+.vaccine-simple-copy h3 { margin:15px 0 10px; color:#171b18; font-size:clamp(24px,3vw,32px); line-height:1.12; letter-spacing:-.045em; font-weight:620; }
+.vaccine-simple-copy p { margin:0; color:#59625c; font-size:13px; line-height:1.85; }
+.vaccine-simple-id { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:27px; padding:17px 0; border-top:1px solid #e5ebe6; border-bottom:1px solid #e5ebe6; color:#58625b; font-size:12px; }
+.vaccine-simple-id strong { color:#171b18; font-weight:650; }
+.vaccine-simple-id>span:last-child { display:inline-flex; align-items:center; gap:7px; color:#171b18; white-space:nowrap; }
+.vaccine-simple-id svg { color:#159b3b; }
 @media(max-width:760px) {
-  .vaccine-integrated-section { padding-block:58px 52px; }
-  .vaccine-integrated-heading { margin-bottom:28px; }
-  .vaccine-integrated-heading h2 { font-size:32px; }
-  .vaccine-integrated-heading p { font-size:11px; }
-  .vaccine-integrated-layout { gap:18px; }
-  .vaccine-integrated-layout .feature-copy>p { font-size:11px; }
-  .vaccine-integrated-layout .feature-list { margin:20px 0 0; gap:12px; }
-  .vaccine-integrated-layout .feature-list li { font-size:10px; line-height:1.65; }
-  .vaccine-id-included { gap:11px; margin-top:24px; padding:15px 0; }
-  .vaccine-id-mark { flex-basis:36px; width:36px; height:36px; }
-  .vaccine-id-copy strong { font-size:13px; }
-  .vaccine-id-copy em { font-size:9px; }
-  .vaccine-id-link { font-size:9px; gap:4px; }
+ .vaccine-integrated-section { padding-block:52px 48px; }
+ .vaccine-simple-heading { margin-bottom:24px; }
+ .vaccine-simple-heading h2 { margin:13px 0 9px; font-size:34px; }
+ .vaccine-simple-heading p { font-size:12px; line-height:1.7; }
+ .vaccine-simple-layout { grid-template-columns:1fr; gap:20px; }
+ .vaccine-simple-layout .vaccine-photo-card { height:245px; border-radius:12px; }
+ .vaccine-simple-copy h3 { margin:10px 0 7px; font-size:24px; }
+ .vaccine-simple-copy p { font-size:12px; line-height:1.75; }
+ .vaccine-simple-id { margin-top:22px; padding:14px 0; font-size:11px; }
 }
