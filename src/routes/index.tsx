@@ -39,6 +39,15 @@ const steps = [
   ['Vistoria digital', 'Envie os registros para conferência da equipe.'],
   ['Ativação', 'Com as etapas concluídas e validadas, sua proteção é ativada.'],
 ];
+function VehicleTypeIcon({ type }: { type: 'moto' | 'scooter' | 'ebike' }) {
+  const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  return <svg viewBox="0 0 44 40" width="30" height="30" aria-hidden="true" {...common}>
+    {type === 'moto' && <><circle cx="9" cy="29" r="5.5"/><circle cx="35" cy="29" r="5.5"/><path d="M9 29l7-13h9l10 13M16 16l-3-4h-4M18 16l5 8h8M22 24l-5 5M29 13h6l3 4M29 13l-3 5M19 16h8l4 5"/></>}
+    {type === 'scooter' && <><circle cx="9" cy="30" r="5"/><circle cx="35" cy="30" r="5"/><path d="M9 30h20l-5-5 5-15h5M29 10h7M24 25H16M16 25l-4-9M12 16h-4M19 25l-2 5"/></>}
+    {type === 'ebike' && <><circle cx="9" cy="29" r="5.5"/><circle cx="35" cy="29" r="5.5"/><path d="M9 29l8-14 9 14H9l8-14h8l10 14M27 15h5l3 14M16 15h-4M21 15h5"/><rect x="19" y="18" width="6" height="8" rx="1.2"/><path d="M22 19.5l-1 2h2l-1 2"/></>}
+  </svg>;
+}
+
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -159,7 +168,7 @@ function Home() {
             <div className="lead-progress"><span style={{ width: `${((leadStep + 1) / 7) * 100}%` }}/></div>
             <div className="lead-summary-chips">{[lead.vehicleType, lead.brand, lead.year, lead.city].filter(Boolean).map(item => <span key={item}><Check size={11}/>{item}</span>)}</div>
             <div className="lead-step-content" key={leadStep} data-direction={leadDirection}>
-              {leadStep === 0 && <><h3>Qual veículo você deseja proteger?</h3><div className="lead-options">{[{ label: 'Moto elétrica', icon: Bike }, { label: 'Scooter elétrica', icon: Zap }, { label: 'E-bike', icon: BatteryCharging }, { label: 'Outro autopropelido', icon: CircleHelp }].map(({ label, icon: Icon }) => <button type="button" key={label} className="lead-option" onClick={() => advanceLead(label)}><Icon className="lead-option-icon" size={25} strokeWidth={1.8}/><span className="lead-option-label">{label}</span></button>)}</div></>}
+              {leadStep === 0 && <><h3>Qual veículo você deseja proteger?</h3><div className="lead-options">{[{ label: 'Moto elétrica', type: 'moto' as const }, { label: 'Scooter elétrica', type: 'scooter' as const }, { label: 'E-bike', type: 'ebike' as const }, { label: 'Outro autopropelido', type: 'other' as const }].map(({ label, type }) => <button type="button" key={label} className="lead-option" onClick={() => advanceLead(label)}>{type === 'other' ? <CircleHelp className="lead-option-icon" size={28} strokeWidth={1.8}/> : <span className="lead-option-icon"><VehicleTypeIcon type={type}/></span>}<span className="lead-option-label">{label}</span></button>)}</div></>}
               {leadStep > 0 && <form className="lead-text-step" onSubmit={handleLeadStep}>
                 <h3>{['', 'Qual a marca e o modelo do seu veículo?', 'Qual o ano do veículo?', 'Em qual cidade você utiliza o veículo?', 'Como podemos te chamar?', 'Qual seu WhatsApp?', 'Qual seu melhor e-mail?'][leadStep]}</h3>
                 {leadStep === 5 && <p>O retorno da solicitação será feito por este número.</p>}
