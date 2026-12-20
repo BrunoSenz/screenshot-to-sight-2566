@@ -158,9 +158,9 @@ function Home() {
     <section id="interesse" className="section lead-section">
       <div className="container">
         <div className="lead-heading">
-          <span className="eyebrow"><span className="tiny-line"/> DIAGNÓSTICO INICIAL</span>
-          <h2>Inicie sua <span>análise</span></h2>
-          <p>Responda algumas perguntas para nossa equipe conhecer seu veículo e apresentar as opções disponíveis.</p>
+          <span className="eyebrow"><span className="tiny-line"/> COTAÇÃO ONLINE</span>
+          <h2>Inicie sua <span>cotação</span></h2>
+          <p>Informe os dados do seu veículo e receba uma proposta de proteção adequada à sua mobilidade.</p>
         </div>
         <div className="lead-card">
           {leadStatus === 'success' ? <div className="lead-success" role="status"><div className="lead-success-icon"><Check size={28}/></div><span className="eyebrow">CONCLUÍDO</span><h3>Solicitação recebida, {lead.name.split(' ')[0] || 'tudo certo'}.</h3><p>Nossa equipe poderá entrar em contato pelo WhatsApp informado para apresentar as opções de proteção.</p><div className="lead-summary-chips"><span>{lead.vehicleType}</span><span>{[lead.brand, lead.model].filter(Boolean).join(' ')}</span><span>{lead.city}</span></div></div> : <div className="lead-wizard">
