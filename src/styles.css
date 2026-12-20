@@ -754,3 +754,63 @@ h1, h2, h3, p, a, button, span {
   .consultation-page .portal-intro h1 { font-size: 30px; }
   .consultation-page .portal-panel { padding: 18px; }
 }
+
+
+/* Shared floating navigation for portal pages, adapted to the white identity */
+.portal-floating-nav {
+  position: fixed;
+  z-index: 80;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px,calc(100% - 64px));
+  padding: 13px 20px;
+  border: 1px solid #e3e8e3;
+  border-radius: 999px;
+  background: rgba(255,255,255,.94);
+  color: #171a18;
+  box-shadow: 0 8px 32px rgba(20,35,22,.09);
+  backdrop-filter: blur(22px);
+}
+.portal-floating-nav .brand { color: #171a18; }
+.portal-floating-nav .brand svg { color: #09b832; }
+.portal-floating-nav .nav-links { gap: 24px; }
+.portal-floating-nav .nav-links a { color: #525b54; }
+.portal-floating-nav .nav-links a:hover,
+.portal-floating-nav .nav-links .nav-member-link { color: #079d2b!important; }
+.portal-floating-nav .nav-cta { background: #09e138; color: #07150a; }
+.portal-floating-nav .menu-button { color: #171a18; }
+.portal-main { padding-top: 112px; }
+@media(max-width:1050px) {
+  .portal-floating-nav { width: calc(100% - 48px); }
+  .portal-floating-nav .nav-links { gap: 14px; }
+}
+@media(max-width:760px) {
+  .portal-floating-nav { width: calc(100% - 32px); top: 14px; padding: 12px 16px; }
+  .portal-floating-nav .brand { font-size: 19px; }
+  .portal-floating-nav .brand svg { width: 20px; height: 25px; }
+  .portal-floating-nav .nav-cta { margin-left: auto; margin-right: 12px; }
+  .portal-floating-nav .nav-links.is-open {
+    display: flex;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    padding: 22px;
+    border: 1px solid #e3e8e3;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(20,35,22,.1);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .portal-floating-nav .nav-links a { font-size: 12px; }
+  .portal-main { padding-top: 92px; }
+}
+@media(max-width:420px) {
+  .portal-floating-nav { width: calc(100% - 24px); padding: 11px 12px; }
+  .portal-floating-nav .brand { font-size: 17px; }
+  .portal-floating-nav .brand svg { width: 18px; height: 22px; }
+  .portal-floating-nav .nav-cta { font-size: 8px; padding: 9px 9px; }
+}
