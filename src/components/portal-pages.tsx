@@ -7,7 +7,7 @@ function PortalShell({ children, eyebrow, title, description, pageClassName = ''
   const [menuOpen, setMenuOpen] = useState(false);
   return <main className={`portal-page ${pageClassName}`}>
     <div className="portal-noise" aria-hidden="true"/>
-    <header className="floating-nav portal-floating-nav"><Link to="/" aria-label="VELLAR — início"><Brand/></Link><nav aria-label="Navegação principal" className={menuOpen ? 'nav-links is-open' : 'nav-links'}>{[['/#protecao', 'Proteção'], ['/#vacina', 'Vacina Antifurto'], ['/#consulta', 'VELLAR Consulta'], ['/#como-funciona', 'Como funciona']].map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="/login" className="nav-member-link" onClick={() => setMenuOpen(false)}><LogIn size={15}/> Área do associado</a></nav><a href="/" className="button nav-cta">Conheça a VELLAR <ArrowUpRight size={15}/></a><button className="menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></header>
+    <header className="floating-nav portal-floating-nav"><Link to="/" aria-label="VELLAR — início"><Brand/></Link><nav aria-label="Navegação principal" className={menuOpen ? 'nav-links is-open' : 'nav-links'}>{[['/#protecao', 'Proteção'], ['/#vacina', 'Vacina Antifurto'], ['/#consulta', 'Vellar ID'], ['/#como-funciona', 'Como funciona']].map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="/login" className="nav-member-link" onClick={() => setMenuOpen(false)}><LogIn size={15}/> Área do associado</a></nav><a href="/" className="button nav-cta">Conheça a VELLAR <ArrowUpRight size={15}/></a><button className="menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></header>
     <div className="portal-main">
       <section className="portal-intro"><span className="eyebrow"><span className="tiny-line"/>{eyebrow}</span><h1>{title}</h1><p>{description}</p></section>
       {children}
@@ -23,7 +23,7 @@ export function ConsultationPage({ initialCode = '' }: { initialCode?: string })
     event.preventDefault();
     if (code.trim()) setSubmitted(true);
   };
-  return <PortalShell eyebrow="VELLAR CONSULTA" title={<>Consulta de<br/><span>identificação.</span></>} description="Verifique o registro de identificação de um veículo utilizando o código impresso nos selos de segurança VELLAR." pageClassName="consultation-page">
+  return <PortalShell eyebrow="VELLAR ID" title={<>Consulta de<br/><span>identificação.</span></>} description="Verifique o registro de identificação de um veículo utilizando o código impresso nos selos de segurança VELLAR." pageClassName="consultation-page">
     <div className="portal-grid consultation-portal-grid">
       <section className="portal-panel consultation-search-panel">
         <div className="portal-panel-icon"><ScanLine size={22}/></div>
@@ -35,7 +35,7 @@ export function ConsultationPage({ initialCode = '' }: { initialCode?: string })
           <div className="portal-code-input"><Fingerprint size={18}/><input id="vellar-code" value={code} onChange={event => { setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24)); setSubmitted(false); }} placeholder="Digite o código de identificação" autoComplete="off" required/><button type="button" aria-label="Limpar código" onClick={() => { setCode(''); setSubmitted(false); }}>×</button></div>
           <button className="portal-submit" type="submit">Consultar identificação <ArrowRight size={17}/></button>
         </form>
-        {submitted && <div className="portal-notice" role="status"><HelpCircle size={17}/><span><strong>Consulta ainda não disponível</strong>O formulário está pronto, mas a consulta de registros reais será ativada quando o cadastro digital VELLAR estiver integrado. Nenhuma informação foi consultada.</span></div>}
+        {submitted && <div className="portal-notice" role="status"><HelpCircle size={17}/><span><strong>Consulta ainda não disponível</strong>O formulário está pronto, mas a consulta de registros reais será ativada quando o cadastro digital Vellar ID estiver integrado. Nenhuma informação foi consultada.</span></div>}
         <div className="portal-privacy"><LockKeyhole size={13}/> A consulta pública não apresenta dados pessoais do proprietário.</div>
       </section>
       <aside className="portal-panel portal-guide">
@@ -48,7 +48,7 @@ export function ConsultationPage({ initialCode = '' }: { initialCode?: string })
         <div className="portal-guide-foot"><QrCode size={17}/><span>O QR Code do selo pode direcionar diretamente para esta página com o código de identificação preenchido.</span></div>
       </aside>
     </div>
-    <p className="portal-disclaimer">Esta consulta apresenta informações do registro VELLAR. A verificação deve ser complementada pela inspeção dos selos, dos documentos e das marcações originais do veículo.</p>
+    <p className="portal-disclaimer">Esta consulta apresenta informações do registro Vellar ID. A verificação deve ser complementada pela inspeção dos selos, dos documentos e das marcações originais do veículo.</p>
   </PortalShell>;
 }
 
