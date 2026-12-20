@@ -365,7 +365,7 @@ h1, h2, h3, p, a, button, span {
   padding: 9px;
   border: 1px solid var(--border);
   border-radius: 24px;
-  background: #ffffff;
+  background: linear-gradient(180deg, oklch(.13 .008 150 / .98), oklch(.105 .005 150 / .98));
   box-shadow: 0 40px 100px -40px oklch(0 0 0 / .65), inset 0 1px 0 oklch(1 0 0 / .05);
 }
 .lead-wizard {
