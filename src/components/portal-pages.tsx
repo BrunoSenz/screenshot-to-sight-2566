@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BatteryCharging, CheckCircle2, Fingerprint, HelpCircle, LockKeyhole, QrCode, ScanLine, ShieldCheck } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Brand } from '@/components/vellar-visuals';
 
-function PortalShell({ children, eyebrow, title, description }: { children: React.ReactNode; eyebrow: string; title: React.ReactNode; description: string }) {
+function PortalShell({ children, eyebrow, title, description }: { children: ReactNode; eyebrow: string; title: React.ReactNode; description: string }) {
   return <main className="portal-page">
     <div className="portal-noise" aria-hidden="true"/>
     <header className="portal-header"><Link to="/" aria-label="Voltar ao início"><Brand/></Link><Link to="/" className="portal-back"><ArrowLeft size={15}/> Voltar ao site</Link></header>
