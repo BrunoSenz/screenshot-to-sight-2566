@@ -269,8 +269,9 @@ h1, h2, h3, p, a, button, span {
 /* Hero mobile composition */
 @media (max-width: 600px) {
   .hero {
-    min-height: 830px;
+    min-height: 790px;
     isolation: isolate;
+    background: var(--ink);
   }
   .hero-content {
     padding-top: 145px;
@@ -301,9 +302,7 @@ h1, h2, h3, p, a, button, span {
     font-size: 10px;
     gap: 10px;
   }
-  .hero-actions .text-link {
-    font-size: 10px;
-  }
+  .hero-actions .text-link { font-size: 10px; }
   .hero-proof {
     max-width: 100%;
     margin-top: 19px;
@@ -311,61 +310,34 @@ h1, h2, h3, p, a, button, span {
     font-size: 8px;
   }
   .hero-image {
-    top: 385px;
-    left: 0;
+    inset: 0;
     width: 100%;
-    height: 420px;
-    object-fit: contain;
-    object-position: center bottom;
+    height: 100%;
+    object-fit: cover;
+    object-position: 67% center;
   }
   .hero-shade {
     background:
-      linear-gradient(180deg, var(--ink) 0%, var(--ink) 36%, oklch(.08 0 0 / .82) 48%, transparent 76%),
-      linear-gradient(0deg, var(--background), transparent 24%);
+      linear-gradient(180deg, oklch(.08 0 0 / .98) 0%, oklch(.08 0 0 / .91) 34%, oklch(.08 0 0 / .48) 58%, oklch(.08 0 0 / .12) 78%, var(--background) 100%),
+      linear-gradient(90deg, oklch(.08 0 0 / .45), transparent 100%);
   }
-  .hero-vehicle-label {
-    display: none;
-  }
+  .hero-vehicle-label { display: none; }
   .hero-bottom {
     bottom: 17px;
     justify-content: flex-end;
   }
-  .hero-bottom > span {
-    display: none;
-  }
+  .hero-bottom > span { display: none; }
 }
 @media (max-width: 420px) {
-  .hero {
-    min-height: 800px;
-  }
-  .hero-content {
-    padding-top: 132px;
-  }
-  .hero h1 {
-    font-size: clamp(38px, 10vw, 43px);
-  }
-  .hero-image {
-    top: 390px;
-    height: 385px;
-  }
-  .hero-proof {
-    max-width: 330px;
-  }
+  .hero { min-height: 780px; }
+  .hero-content { padding-top: 132px; }
+  .hero h1 { font-size: clamp(38px, 10vw, 43px); }
+  .hero-proof { max-width: 330px; }
 }
 @media (max-width: 350px) {
-  .hero {
-    min-height: 780px;
-  }
-  .hero-content {
-    padding-top: 124px;
-  }
-  .hero h1 {
-    font-size: 36px;
-  }
-  .hero-image {
-    top: 410px;
-    height: 350px;
-  }
+  .hero { min-height: 760px; }
+  .hero-content { padding-top: 124px; }
+  .hero h1 { font-size: 36px; }
   .hero-actions .button {
     font-size: 9px;
     padding-inline: 12px;
