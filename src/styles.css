@@ -353,10 +353,11 @@ h1, h2, h3, p, a, button, span {
   background: radial-gradient(ellipse at 50% 0%, oklch(.19 .035 150 / .22), transparent 58%), var(--background);
   border-block: 1px solid var(--border);
 }
-.lead-heading { max-width: 720px; margin: 0 auto 38px; text-align: center; }
-.lead-heading h2 { margin: 12px 0 10px; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.055em; }
+.lead-heading { max-width: 720px; margin: 0 auto 38px; padding: 28px 30px; border-radius: 20px; background: #fff; text-align: center; }
+.lead-heading .eyebrow { color: #59645d; }
+.lead-heading h2 { margin: 12px 0 10px; color: #151a17; font-size: clamp(32px, 4vw, 48px); line-height: 1.08; letter-spacing: -.055em; }
 .lead-heading h2 span { color: var(--primary); }
-.lead-heading>p { color: var(--muted-foreground); font-size: 13px; line-height: 1.8; }
+.lead-heading>p { color: #58615b; font-size: 13px; line-height: 1.8; }
 .lead-card {
   width: 100%;
   max-width: 672px;
