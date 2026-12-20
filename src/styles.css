@@ -824,3 +824,42 @@ h1, h2, h3, p, a, button, span {
 
 .protect-plus { color: var(--primary); letter-spacing: 0; }
 .coverage-section .section-heading .eyebrow { gap: 0; letter-spacing: 0; }.coverage-section .section-heading .eyebrow .protect-name { color: #fff; letter-spacing: 0; }
+
+
+/* Vellar institutional section — mobile-first */
+.about-section {
+  padding: 58px 0;
+  background: #fff;
+  color: #171b18;
+  border-block: 1px solid #e7ece8;
+}
+.about-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.about-copy { min-width: 0; }
+.about-copy .eyebrow { color: #168c35; }
+.about-copy .tiny-line { background: #09b832; }
+.about-copy h2 {
+  margin: 15px 0 18px;
+  color: #171b18;
+  font-size: clamp(31px, 8vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  font-weight: 680;
+}
+.about-copy h2 span { color: #119b36; }
+.about-copy p { max-width: 620px; margin: 0 0 13px; color: #59625c; font-size: 13px; line-height: 1.75; }
+.about-copy .about-lead { margin-bottom: 12px; color: #202721; font-size: 16px; line-height: 1.5; font-weight: 600; }
+.about-signature { display: block; margin-top: 21px; color: #188d38; font-size: 11px; line-height: 1.6; font-weight: 650; }
+.about-pillars { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+.about-pillar { display: flex; align-items: flex-start; gap: 14px; min-width: 0; padding: 16px; border: 1px solid #e5ebe6; border-radius: 12px; background: #f8faf8; }
+.about-pillar > span { flex: 0 0 auto; color: #149538; font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.about-pillar h3 { margin: 0 0 5px; color: #1a211c; font-size: 14px; font-weight: 650; }
+.about-pillar p { margin: 0; color: #68716a; font-size: 11px; line-height: 1.65; }
+@media (min-width: 761px) {
+  .about-section { padding: 88px 0; }
+  .about-layout { grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr); gap: clamp(42px, 7vw, 92px); align-items: center; }
+  .about-copy h2 { margin-top: 18px; font-size: clamp(40px, 4.2vw, 52px); }
+  .about-copy p { font-size: 13px; }
+  .about-copy .about-lead { font-size: 18px; }
+  .about-pillars { gap: 12px; }
+  .about-pillar { padding: 19px; }
+}
