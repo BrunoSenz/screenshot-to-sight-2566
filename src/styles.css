@@ -515,3 +515,10 @@ h1, h2, h3, p, a, button, span {
     transition: none;
   }
 }
+
+/* Slightly tighter spacing between the floating navigation and hero content */
+.hero-content { padding-top:203px; }
+@media (max-width:1050px) { .hero-content { padding-top:131px; } }
+@media (max-width:600px) { .hero-content { padding-top:133px; } }
+@media (max-width:420px) { .hero-content { padding-top:120px; } }
+@media (max-width:350px) { .hero-content { padding-top:112px; } }
