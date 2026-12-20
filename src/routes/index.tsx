@@ -23,6 +23,15 @@ const coverage = [
   { icon: Zap, title: 'Colisões e quedas', text: 'Cobertura para colisões e quedas, conforme as condições de adesão.' },
   { icon: Truck, title: 'Guincho 24 horas', text: 'Guincho 24 horas, com até duas utilizações por ano.' },
 ];
+const brazilTargets = [
+  ['AC', 112, 275], ['AL', 414, 246], ['AP', 270, 83], ['AM', 183, 174],
+  ['BA', 365, 305], ['CE', 385, 190], ['DF', 292, 335], ['ES', 405, 390],
+  ['GO', 270, 320], ['MA', 330, 190], ['MT', 220, 290], ['MS', 235, 380],
+  ['MG', 355, 365], ['PA', 280, 155], ['PB', 415, 220], ['PR', 300, 430],
+  ['PE', 410, 232], ['PI', 350, 235], ['RJ', 390, 410], ['RN', 425, 198],
+  ['RS', 270, 490], ['RO', 160, 270], ['RR', 190, 90], ['SC', 300, 462],
+  ['SP', 335, 405], ['SE', 410, 260], ['TO', 310, 260],
+] as const;
 const steps = [
   ['Adesão', 'Escolha a proteção para sua moto, scooter ou e-bike.'],
   ['Receba seu kit', 'Você recebe em casa o kit de identificação antifurto.'],
@@ -111,7 +120,7 @@ function Home() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const elements = document.querySelectorAll<HTMLElement>(
-      '.section-heading, .ecosystem-card, .lead-heading, .lead-card, .feature-copy, .vaccine-visual, .phone-scene, .coverage-card, .coverage-bottom, .step, .difference-inner > div, .faq-list, .final-section > :not(.final-glow)'
+      '.section-heading, .ecosystem-card, .national-heading, .national-map, .lead-heading, .lead-card, .feature-copy, .vaccine-visual, .phone-scene, .coverage-card, .coverage-bottom, .step, .difference-inner > div, .faq-list, .final-section > :not(.final-glow)'
     );
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver((entries) => {
@@ -175,6 +184,26 @@ function Home() {
     <section id="vacina" className="feature-section"><div className="container split-layout"><div className="feature-copy"><span className="eyebrow"><Fingerprint size={15}/> {vellar.vaccineName.toUpperCase()}</span><h2>Seu veículo tem valor.<br/>Agora, tem <span>identidade.</span></h2><p>A Vacina Antifurto ajuda a identificar seu veículo e seus componentes, com recursos que contribuem para a prevenção e o controle.</p><ul className="feature-list"><li><CircleCheck/>Identificadores exclusivos para seu veículo e componentes</li><li><CircleCheck/>Selos que ajudam a identificar sinais de violação</li><li><CircleCheck/>QR Code para consultar a identificação do veículo</li></ul><a href="#como-funciona" className="outlined-button">Conheça a Vacina Antifurto <ArrowUpRight size={16}/></a><span className="feature-note"><Shield size={13}/>Mais informações para reconhecer e identificar seu veículo.</span></div><VaccineVisual/></div></section>
     <section id="consulta" className="section container split-layout consultation-section"><PhoneVisual/><div className="feature-copy"><span className="eyebrow"><ScanLine size={15}/> {vellar.consultationName.toUpperCase()}</span><h2>A informação certa.<br/>Na palma <span>da mão.</span></h2><p>Com o QR Code, qualquer pessoa pode consultar a identificação e a situação cadastral do veículo.</p><div className="consultation-features"><div><QrCode/><span><strong>Consulta pública</strong>Qualquer pessoa pode consultar as informações públicas do cadastro.</span></div><div><ShieldCheck/><span><strong>Histórico que importa</strong>Consulte se há registro de furto ou roubo.</span></div><div><Fingerprint/><span><strong>Identidade verificável</strong>Confira se a identificação corresponde ao cadastro.</span></div></div><button className="outlined-button" onClick={() => setModal('consultation')}>Conheça a experiência de consulta <ArrowUpRight size={16}/></button></div></section>
     <section id="protecao" className="section coverage-section"><div className="container"><div className="section-heading"><span className="eyebrow"><span className="tiny-line"/> {vellar.protectionName.toUpperCase()}</span><div className="heading-row"><h2>Mais proteção.<br/>Menos preocupações.</h2><p>Veja as situações atendidas e os serviços disponíveis<br className="desktop-break"/> para sua rotina.</p></div></div><div className="coverage-grid">{coverage.map(({icon: Icon, title, text}) => <article className="coverage-card" key={title}><Icon size={28}/><h3>{title}</h3><p>{text}</p></article>)}</div><div className="coverage-bottom"><span><CheckCheck size={15}/>Proteção para o veículo. Cuidado com seus componentes.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div></div></section>
+    <section className="national-section">
+      <div className="container national-layout">
+        <div className="national-heading">
+          <span className="eyebrow"><span className="tiny-line"/> ABRANGÊNCIA NACIONAL</span>
+          <h2>Um Brasil inteiro<br/>em <span>movimento.</span></h2>
+          <p>A mobilidade elétrica está em todos os cantos do país. Consulte a disponibilidade da proteção VELLAR na sua região.</p>
+          <div className="national-stats"><div><strong>27</strong><span>unidades federativas</span></div><i/><div><strong>1</strong><span>Brasil conectado</span></div></div>
+          <span className="national-note"><span className="status-dot"/> Consulte as condições de atendimento para sua localidade.</span>
+        </div>
+        <div className="national-map" role="img" aria-label="Mapa do Brasil com marcadores nos 26 estados e no Distrito Federal">
+          <div className="map-grid-glow"/>
+          <svg className="brazil-outline" viewBox="0 0 520 560" aria-hidden="true">
+            <defs><linearGradient id="brazilStroke" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#09E138"/><stop offset="100%" stopColor="#09E138" stopOpacity=".42"/></linearGradient></defs>
+            <path d="M142 43 L188 28 L229 39 L260 31 L294 48 L326 43 L352 61 L367 91 L402 104 L416 128 L448 148 L438 174 L460 197 L446 224 L459 249 L440 273 L444 300 L424 326 L414 352 L392 371 L383 400 L358 420 L348 448 L323 468 L312 501 L286 523 L264 506 L247 484 L220 477 L204 453 L181 442 L169 415 L145 397 L133 368 L110 350 L96 320 L77 301 L88 270 L69 244 L83 215 L95 184 L107 157 L117 127 L121 93 Z" />
+            {brazilTargets.map(([uf, x, y]) => <g key={uf} className="map-target" transform={`translate(${x} ${y})`}><circle className="target-pulse" r="11"/><circle className="target-core" r="3.2"/><title>{uf}</title></g>)}
+          </svg>
+          <div className="map-caption"><span className="map-caption-dot"/> PONTOS DE REFERÊNCIA NOS ESTADOS</div>
+        </div>
+      </div>
+    </section>
     <section id="como-funciona" className="section container steps-section"><div className="section-heading centered"><span className="eyebrow"><span className="tiny-line"/> SIMPLES DO INÍCIO AO DESTINO</span><h2>Seu próximo passo é mais seguro.</h2><p>Veja como funciona a adesão, do cadastro à ativação da proteção.</p></div><div className="steps">{steps.map(([title, text], i) => <div className="step" key={title}><div className="step-circle">{i === 4 ? <Check size={24}/> : String(i + 1).padStart(2, '0')}</div><h3>{title}</h3><p>{text}</p></div>)}</div></section>
     <section className="difference-section"><div className="container difference-inner"><div><span className="eyebrow">INTELIGENTE POR NATUREZA</span><h2>Proteção para você seguir sua rotina com mais tranquilidade.</h2></div><div className="difference-items">{[{icon: ShieldCheck, text: 'Proteção patrimonial'}, {icon: Fingerprint, text: 'Identificação inteligente'}, {icon: ScanLine, text: 'Consulta pública'}, {icon: Battery, text: 'Cuidado com os componentes'}, {icon: Truck, text: 'Assistência no caminho'}].map(({icon: Icon, text}) => <span key={text}><Icon size={18}/>{text}</span>)}</div></div></section>
     <section id="duvidas" className="section container faq-section"><div className="section-heading"><span className="eyebrow"><span className="tiny-line"/> SEM COMPLICAÇÃO</span><h2>Boas perguntas.<br/>Respostas claras.</h2><p>Tire suas dúvidas antes de solicitar a proteção.</p><button className="text-link" onClick={contact}>Fale com a VELLAR <ArrowUpRight size={16}/></button></div><Accordion type="single" collapsible className="faq-list">{faqs.map((faq, i) => <AccordionItem key={faq.question} value={String(i)}><AccordionTrigger>{faq.question}</AccordionTrigger><AccordionContent>{faq.answer}</AccordionContent></AccordionItem>)}</Accordion></section>
