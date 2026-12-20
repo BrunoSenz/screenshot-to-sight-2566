@@ -478,6 +478,7 @@ h1, h2, h3, p, a, button, span {
 .whatsapp-float-wrap .whatsapp-float { position:static; }
 .whatsapp-hint { color:#fff; font-size:12px; font-weight:600; line-height:1.35; text-shadow:0 2px 10px rgba(0,0,0,.7); white-space:nowrap; opacity:0; transform:translateX(8px); transition:opacity .3s ease,transform .3s ease; }
 .whatsapp-hint.is-visible { opacity:1; transform:translateX(0); animation:whatsapp-hint-pulse 1.7s ease-in-out infinite; }
+.whatsapp-hint.is-hiding { opacity:0; transform:translateX(8px); animation:none; transition:opacity .55s ease,transform .55s ease; }
 @keyframes whatsapp-hint-pulse { 0%,100% { opacity:1; } 50% { opacity:.72; } }
 @media(max-width:760px) { .whatsapp-float-wrap { right:18px; bottom:calc(18px + env(safe-area-inset-bottom)); gap:10px; } .whatsapp-hint { font-size:11px; } }
 @media(prefers-reduced-motion:reduce) { .whatsapp-float-wrap,.whatsapp-hint { animation:none; } }
