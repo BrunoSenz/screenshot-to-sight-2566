@@ -1199,3 +1199,29 @@ h1, h2, h3, p, a, button, span {
   .vaccine-photo-info { width:100%; padding:11px 12px; gap:10px; }
   .vaccine-photo-info-icon { flex-basis:34px; width:34px; height:34px; }
 }
+
+
+/* Mobile typography: improve reading comfort while preserving compact labels */
+@media (max-width: 760px) {
+  .section-heading p,
+  .feature-copy > p {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .ecosystem-card p,
+  .coverage-card p {
+    font-size: 10px;
+    line-height: 1.75;
+  }
+  .feature-list li,
+  .consultation-features span {
+    font-size: 11px;
+  }
+  .faq-list [role="region"] {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .footer-top > div > p {
+    font-size: 10px;
+  }
+}
