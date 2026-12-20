@@ -7,12 +7,12 @@ function PortalShell({ children, eyebrow, title, description, pageClassName = ''
   const [menuOpen, setMenuOpen] = useState(false);
   return <main className={`portal-page ${pageClassName}`}>
     <div className="portal-noise" aria-hidden="true"/>
-    <header className="floating-nav portal-floating-nav"><Link to="/" aria-label="VELLAR — início"><Brand/></Link><nav aria-label="Navegação principal" className={menuOpen ? 'nav-links is-open' : 'nav-links'}>{[['/#protecao', 'Proteção'], ['/#vacina', 'Vacina Antifurto'], ['/#consulta', 'Vellar ID'], ['/#como-funciona', 'Como funciona']].map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="/login" className="nav-member-link" onClick={() => setMenuOpen(false)}><LogIn size={15}/> Área do associado</a></nav><a href="/" className="button nav-cta">Conheça a VELLAR <ArrowUpRight size={15}/></a><button className="menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></header>
+    <header className="floating-nav portal-floating-nav"><Link to="/" aria-label="Vellar — início"><Brand/></Link><nav aria-label="Navegação principal" className={menuOpen ? 'nav-links is-open' : 'nav-links'}>{[['/#protecao', 'Proteção'], ['/#vacina', 'Vacina Antifurto'], ['/#consulta', 'Vellar ID'], ['/#como-funciona', 'Como funciona']].map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="/login" className="nav-member-link" onClick={() => setMenuOpen(false)}><LogIn size={15}/> Área do associado</a></nav><a href="/" className="button nav-cta">Conheça a Vellar <ArrowUpRight size={15}/></a><button className="menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></header>
     <div className="portal-main">
       <section className="portal-intro"><span className="eyebrow"><span className="tiny-line"/>{eyebrow}</span><h1>{title}</h1><p>{description}</p></section>
       {children}
     </div>
-    <footer className="portal-footer"><span>© 2026 VELLAR. Todos os direitos reservados.</span><span><ShieldCheck size={13}/> Identificação e proteção para mobilidade elétrica</span></footer>
+    <footer className="portal-footer"><span>© 2026 Vellar. Todos os direitos reservados.</span><span><ShieldCheck size={13}/> Identificação e proteção para mobilidade elétrica</span></footer>
   </main>;
 }
 
@@ -23,7 +23,7 @@ export function ConsultationPage({ initialCode = '' }: { initialCode?: string })
     event.preventDefault();
     if (code.trim()) setSubmitted(true);
   };
-  return <PortalShell eyebrow="VELLAR ID" title={<>Consulta de<br/><span>identificação.</span></>} description="Verifique o registro de identificação de um veículo utilizando o código impresso nos selos de segurança VELLAR." pageClassName="consultation-page">
+  return <PortalShell eyebrow="Vellar ID" title={<>Consulta de<br/><span>identificação.</span></>} description="Verifique o registro de identificação de um veículo utilizando o código impresso nos selos de segurança Vellar." pageClassName="consultation-page">
     <div className="portal-grid consultation-portal-grid">
       <section className="portal-panel consultation-search-panel">
         <div className="portal-panel-icon"><ScanLine size={22}/></div>
@@ -60,12 +60,12 @@ export function LoginPage() {
     event.preventDefault();
     setNotice(true);
   };
-  return <PortalShell eyebrow="ÁREA DO ASSOCIADO" title={<>Sua proteção.<br/><span>Sempre por perto.</span></>} description="Acesse sua área exclusiva para acompanhar as informações relacionadas à sua proteção VELLAR.">
+  return <PortalShell eyebrow="ÁREA DO ASSOCIADO" title={<>Sua proteção.<br/><span>Sempre por perto.</span></>} description="Acesse sua área exclusiva para acompanhar as informações relacionadas à sua proteção Vellar.">
     <section className="portal-panel login-panel">
       <div className="portal-panel-icon"><LockKeyhole size={22}/></div>
       <span className="portal-kicker">ACESSO SEGURO</span>
       <h2>Entre na sua conta</h2>
-      <p>Use os dados de acesso cadastrados com a VELLAR.</p>
+      <p>Use os dados de acesso cadastrados com a Vellar.</p>
       <form className="portal-form" onSubmit={handleSubmit}>
         <label htmlFor="member-email">E-mail</label>
         <input id="member-email" className="portal-text-input" type="email" autoComplete="username" placeholder="voce@email.com" value={email} onChange={event => { setEmail(event.target.value); setNotice(false); }} required/>
@@ -74,7 +74,7 @@ export function LoginPage() {
         <button className="portal-submit" type="submit">Entrar na área do associado <ArrowRight size={17}/></button>
       </form>
       {notice && <div className="portal-notice" role="status"><HelpCircle size={17}/><span><strong>Acesso em implantação</strong>A interface está pronta, mas a autenticação será ativada junto com o sistema de associados. Nenhum dado foi enviado ou validado.</span></div>}
-      <div className="portal-login-help"><LockKeyhole size={14}/><span>Se ainda não possui acesso, aguarde as orientações da equipe VELLAR.</span></div>
+      <div className="portal-login-help"><LockKeyhole size={14}/><span>Se ainda não possui acesso, aguarde as orientações da equipe Vellar.</span></div>
     </section>
   </PortalShell>;
 }
