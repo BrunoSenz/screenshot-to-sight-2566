@@ -1,12 +1,13 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, BatteryCharging, CheckCircle2, Fingerprint, HelpCircle, LockKeyhole, QrCode, ScanLine, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BatteryCharging, CheckCircle2, Fingerprint, HelpCircle, LockKeyhole, LogIn, Menu, QrCode, ScanLine, ShieldCheck, X } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { Brand } from '@/components/vellar-visuals';
 
 function PortalShell({ children, eyebrow, title, description, pageClassName = '' }: { children: ReactNode; eyebrow: string; title: ReactNode; description: string; pageClassName?: string }) {
+  const [menuOpen, setMenuOpen] = useState(false);
   return <main className={`portal-page ${pageClassName}`}>
     <div className="portal-noise" aria-hidden="true"/>
-    <header className="portal-header"><Link to="/" aria-label="Voltar ao início"><Brand/></Link><Link to="/" className="portal-back"><ArrowLeft size={15}/> Voltar ao site</Link></header>
+    <header className="floating-nav portal-floating-nav"><Link to="/" aria-label="VELLAR — início"><Brand/></Link><nav aria-label="Navegação principal" className={menuOpen ? 'nav-links is-open' : 'nav-links'}>{[['/#protecao', 'Proteção'], ['/#vacina', 'Vacina Antifurto'], ['/#consulta', 'VELLAR Consulta'], ['/#como-funciona', 'Como funciona']].map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a href="/login" className="nav-member-link" onClick={() => setMenuOpen(false)}><LogIn size={15}/> Área do associado</a></nav><a href="/" className="button nav-cta">Conheça a VELLAR <ArrowUpRight size={15}/></a><button className="menu-button" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X/> : <Menu/>}</button></header>
     <div className="portal-main">
       <section className="portal-intro"><span className="eyebrow"><span className="tiny-line"/>{eyebrow}</span><h1>{title}</h1><p>{description}</p></section>
       {children}
