@@ -167,8 +167,8 @@ function Home() {
       </div>
       <div className="protect-foot"><span><CheckCheck size={15}/> Um único serviço. Um conjunto integrado de proteção.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div>
       <div className="plan-price-line protect-plus-price">
-        <div><span className="plan-price-label">VELLAR PROTECT+</span><strong>A partir de <span>consulte sua cotação</span></strong><small>O valor é definido após a avaliação do veículo.</small></div>
-        <button className="button" onClick={contact}>Quero o Protect+ <ArrowUpRight size={16}/></button>
+        <div className="plan-price-copy"><span className="plan-price-label">VELLAR PROTECT+</span><strong>A partir de <span>consulte sua cotação</span></strong><small>Valor definido após a avaliação do veículo.</small></div>
+        <button className="text-link plan-quote-link" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
       </div>
     </div></section>
 
@@ -185,9 +185,8 @@ function Home() {
         </div>
         <div className="protect-basic-offer">
           <span className="plan-price-label">VELLAR PROTECT</span>
-          <strong>A partir de <span>consulte sua cotação</span></strong>
-          <small>O valor é definido após a avaliação do veículo.</small>
-          <button className="button" onClick={contact}>Quero o Protect <ArrowUpRight size={16}/></button>
+          <div className="protect-basic-price"><strong>A partir de <span>consulte sua cotação</span></strong><small>Valor definido após a avaliação do veículo.</small></div>
+          <button className="text-link plan-quote-link" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
         </div>
       </div>
     </section>
