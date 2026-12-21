@@ -158,7 +158,7 @@ function Home() {
     <section className="brands-section" aria-label="Marcas compatíveis"><div className="container brands-heading"><span>PROTEÇÃO QUE ACOMPANHA SUA ESCOLHA</span>{hydrated && <button className="carousel-toggle" onClick={() => setPaused(!paused)} aria-label={paused ? 'Reproduzir carrossel de marcas' : 'Pausar carrossel de marcas'}>{paused ? <Play size={12}/> : <Pause size={12}/>}</button>}</div><div className="marquee"><div className={`marquee-track ${paused ? 'is-paused' : ''}`}>{[0, 1].map(copy => <div className="brand-set" key={copy} aria-hidden={copy === 1}>{brands.map((brand, i) => <span className={`manufacturer manufacturer-${i % 4}`} key={brand}>{brand}</span>)}</div>)}</div></div><p>Para motos elétricas, scooters, e-bikes e outros autopropelidos.</p></section>
     <section id="protecao" className="section coverage-section"><div className="container">
       <div className="protect-intro">
-        <div className="protect-intro-copy"><span className="eyebrow"><span className="tiny-line"/> VELLAR PROTECT<span className="protect-plus">+</span></span><h2>Proteção completa.<br/><span>Mais tranquilidade.</span></h2></div>
+        <div className="protect-intro-copy"><h2 className="plan-product-name">Vellar Protect<span className="protect-plus">+</span></h2><p className="plan-tagline">Proteção completa. <span>Mais tranquilidade.</span></p></div>
         <p>Um cuidado pensado para acompanhar sua mobilidade elétrica — do veículo aos componentes que fazem parte dele.</p>
       </div>
       <div className="protect-coverage-layout">
@@ -167,7 +167,7 @@ function Home() {
       </div>
       <div className="protect-foot"><span><CheckCheck size={15}/> Um único serviço. Um conjunto integrado de proteção.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div>
       <div className="plan-price-line protect-plus-price">
-        <div className="plan-price-copy"><span className="plan-price-label">VELLAR PROTECT+</span><strong>A partir de <span>consulte sua cotação</span></strong><small>Valor definido após a avaliação do veículo.</small></div>
+        <div className="plan-price-copy"><div className="plan-price-display"><span>A partir de</span><strong>R$ 69,90</strong></div></div>
         <button className="text-link plan-quote-link" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
       </div>
     </div></section>
@@ -175,14 +175,13 @@ function Home() {
     <section id="protect" className="protect-basic-section">
       <div className="container protect-basic-inner">
         <div className="protect-basic-copy">
-          <span className="eyebrow"><span className="tiny-line"/> VELLAR PROTECT</span>
-          <h2>Proteção essencial.<br/><span>Sem complicação.</span></h2>
+          <h2 className="plan-product-name">Vellar Protect</h2>
+          <p className="plan-tagline">Proteção essencial. <span>Sem complicação.</span></p>
           <p>Uma opção para quem busca proteger seu veículo contra roubo e furto.</p>
 
         </div>
         <div className="protect-basic-offer">
-          <span className="plan-price-label">VELLAR PROTECT</span>
-          <div className="protect-basic-price"><strong>A partir de <span>consulte sua cotação</span></strong><small>Valor definido após a avaliação do veículo.</small></div>
+          <div className="plan-price-display"><span>A partir de</span><strong>R$ 39,90</strong></div>
           <button className="button plan-basic-cta" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
         </div>
       </div>
