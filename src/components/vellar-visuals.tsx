@@ -21,6 +21,16 @@ export function VaccineVisual() {
       <div className="vaccine-photo-top"><span><Fingerprint size={15}/> VACINA ANTIFURTO</span><ShieldCheck size={21}/></div>
       <div className="vaccine-photo-caption"><strong>Identificação aplicada ao veículo.</strong><span>Um detalhe visível, integrado à proteção Vellar.</span></div>
     </div>
+    <div className="vaccine-application-grid" aria-label="Exemplos de aplicação dos selos VOID">
+      <figure className="vaccine-application">
+        <img src="/images/Void-chassi.jpeg" alt="Selo VOID aplicado em uma área do chassi preto da motocicleta" loading="lazy"/>
+        <figcaption>Aplicação no chassi</figcaption>
+      </figure>
+      <figure className="vaccine-application">
+        <img src="/images/Void-bateria.jpeg" alt="Selo VOID aplicado na carcaça preta da bateria" loading="lazy"/>
+        <figcaption>Aplicação na bateria</figcaption>
+      </figure>
+    </div>
   </div>;
 }
 
