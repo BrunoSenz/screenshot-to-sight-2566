@@ -1248,7 +1248,7 @@ h1, h2, h3, p, a, button, span {
 .vaccine-simple-copy .eyebrow { color:#168c35; }
 .vaccine-simple-copy h3 { margin:15px 0 10px; color:#171b18; font-size:clamp(24px,3vw,32px); line-height:1.12; letter-spacing:-.045em; font-weight:620; }
 .vaccine-simple-copy p { margin:0; color:#59625c; font-size:13px; line-height:1.85; }
-.vaccine-simple-id { box-sizing:border-box; display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px; margin-top:27px; padding:17px 18px; border:1px solid #242424; border-radius:0; background:#0b0b0b; color:#f1f1f1; font-size:12px; }
+.vaccine-simple-id { box-sizing:border-box; display:flex; width:100vw; margin-left:calc(50% - 50vw); align-items:center; justify-content:space-between; gap:16px; margin-top:27px; padding:17px clamp(20px,calc((100vw - 1200px)/2),120px); border:0; border-radius:0; background:#0b0b0b; color:#f1f1f1; font-size:12px; }
 .vaccine-simple-id strong { color:#f1f1f1; font-style:normal; font-weight:650; }
 .vaccine-simple-id strong em { color:#09E138; font-style:normal; }
 .vaccine-simple-id>span:last-child { display:inline-flex; align-items:center; gap:7px; color:#f1f1f1; white-space:nowrap; }
@@ -1265,7 +1265,7 @@ h1, h2, h3, p, a, button, span {
  .vaccine-application figcaption { margin-top:6px; font-size:11px; }
  .vaccine-simple-copy h3 { margin:10px 0 7px; font-size:24px; }
  .vaccine-simple-copy p { font-size:12px; line-height:1.75; }
- .vaccine-simple-id { margin-top:22px; padding:14px 0; font-size:11px; }
+ .vaccine-simple-id { margin-top:22px; padding:14px 20px; font-size:11px; }
 }
 
 
