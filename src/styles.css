@@ -1540,3 +1540,15 @@ h1, h2, h3, p, a, button, span {
   .plan-price-display > span { font-size:11px; }
   .plan-price-display > strong { font-size:32px; }
 }
+
+
+/* Neutral black treatment for the Vellar Protect+ section */
+.coverage-section {
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(255,255,255,.025), transparent 38%),
+    linear-gradient(145deg,#090a09 0%,#080908 58%,#0c0d0c 100%);
+}
+.protect-main-coverage {
+  border-color:rgba(255,255,255,.16);
+  background:#101110;
+}
