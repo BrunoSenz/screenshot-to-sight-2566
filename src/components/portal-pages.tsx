@@ -78,6 +78,7 @@ export function LoginPage() {
         <input id="member-email" type="email" autoComplete="username" placeholder="voce@email.com" value={email} onChange={event => { setEmail(event.target.value); setNotice(false); }} required/>
         <label htmlFor="member-password">Senha</label>
         <input id="member-password" type="password" autoComplete="current-password" placeholder="Sua senha" value={password} onChange={event => { setPassword(event.target.value); setNotice(false); }} required/>
+        <a className="login-forgot-link" href="/recuperar-senha">Esqueci minha senha</a>
         <button className="login-submit" type="submit">Entrar</button>
       </form>
       {notice && <p className="login-notice" role="status">A autenticação ainda está em implantação. Nenhum dado foi enviado.</p>}
