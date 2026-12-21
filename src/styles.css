@@ -1270,26 +1270,26 @@ h1, h2, h3, p, a, button, span {
 }
 
 
-/* Dynamic island colors on the light login page */
+/* Dark dynamic island on the light login page */
 .login-page .floating-nav {
-  background:rgba(255,255,255,.94);
-  border-color:rgba(23,27,24,.10);
-  box-shadow:0 8px 32px rgba(23,27,24,.08);
+  background:rgba(9,11,10,.96);
+  border-color:rgba(255,255,255,.10);
+  box-shadow:0 8px 32px rgba(0,0,0,.18);
 }
-.login-page .floating-nav .brand { color:#171b18; }
+.login-page .floating-nav .brand { color:#fff; }
 .login-page .floating-nav .brand svg { color:#09E138; }
-.login-page .floating-nav .nav-links a { color:#454d47; }
-.login-page .floating-nav .nav-links a:hover { color:#171b18; }
+.login-page .floating-nav .nav-links a { color:#e5e9e6; }
+.login-page .floating-nav .nav-links a:hover { color:#fff; }
 .login-page .floating-nav .nav-links .nav-member-link { color:#09E138!important; }
 .login-page .floating-nav .nav-cta { background:#09E138; color:#102015; }
-.login-page .floating-nav .menu-button { color:#171b18; }
+.login-page .floating-nav .menu-button { color:#fff; }
 @media(max-width:760px) {
   .login-page .floating-nav .nav-links.is-open {
-    background:#fff;
-    border:1px solid rgba(23,27,24,.10);
-    box-shadow:0 12px 30px rgba(23,27,24,.10);
+    background:#090b0a;
+    border:1px solid rgba(255,255,255,.10);
+    box-shadow:0 12px 30px rgba(0,0,0,.22);
   }
-  .login-page .floating-nav .nav-links.is-open a { color:#343b36; }
+  .login-page .floating-nav .nav-links.is-open a { color:#e5e9e6; }
   .login-page .floating-nav .nav-links.is-open .nav-member-link { color:#09E138!important; }
 }
 
