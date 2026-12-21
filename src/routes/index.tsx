@@ -18,10 +18,10 @@ export const Route = createFileRoute('/')({
   component: Home,
 });
 const coverage = [
-  { icon: ShieldCheck, title: 'Roubo e furto', text: 'Mais tranquilidade para proteger seu veículo no dia a dia.', image: '/images/painel-moto.jpeg', imageAlt: 'Detalhe de uma moto elétrica' },
-  { icon: Battery, title: 'Furto da bateria', text: 'Seu veículo não é a única coisa que merece proteção. A bateria também.', image: '/images/protect-bateria.jpeg', imageAlt: 'Bateria de veículo elétrico' },
-  { icon: Zap, title: 'Colisões e quedas', text: 'Cobertura para colisões e quedas, conforme as condições de adesão.', image: '/images/protect-colisoes.jpeg', imageAlt: 'Moto elétrica em contexto urbano' },
-  { icon: Truck, title: 'Guincho 24 horas', text: 'Guincho 24 horas, com até duas utilizações por ano.', image: '/images/protect-guincho.jpeg', imageAlt: 'Moto elétrica transportada em caminhão plataforma' },
+  { icon: ShieldCheck, title: 'Roubo e furto', text: 'Mais tranquilidade para proteger seu veículo no dia a dia.' },
+  { icon: Battery, title: 'Furto da bateria', text: 'Seu veículo não é a única coisa que merece proteção. A bateria também.' },
+  { icon: Zap, title: 'Colisões e quedas', text: 'Cobertura para colisões e quedas, conforme as condições de adesão.' },
+  { icon: Truck, title: 'Guincho 24 horas', text: 'Guincho 24 horas, com até duas utilizações por ano.' },
 ];
 const brazilTargets = [
   ['AC', 112, 275], ['AL', 414, 246], ['AP', 270, 83], ['AM', 183, 174],
@@ -161,13 +161,9 @@ function Home() {
         <div className="protect-intro-copy"><h2 className="plan-product-name">Vellar Protect<span className="protect-plus">+</span></h2><p className="plan-tagline">Uma proteção mais ampla para acompanhar sua mobilidade elétrica.</p></div>
         <p>Um cuidado pensado para acompanhar sua mobilidade elétrica — do veículo aos componentes que fazem parte dele.</p>
       </div>
-      <div className="protect-card-grid">
-        {coverage.map(({icon: Icon,title,text,image,imageAlt},index) => <article className="protect-image-card" key={title}>
-          <img src={image} alt={imageAlt} loading="lazy"/>
-          <div className="protect-image-card-shade"/>
-          <div className="protect-image-card-top"><span>{String(index+1).padStart(2,'0')} / COBERTURA</span><Icon size={20}/></div>
-          <div className="protect-image-card-copy"><h3>{title}</h3><p>{text}</p></div>
-        </article>)}
+      <div className="protect-coverage-layout">
+        <article className="protect-main-coverage"><img className="protect-main-image" src="/images/painel-moto.jpeg" alt="Detalhe do painel digital de uma moto elétrica" loading="lazy"/><div className="protect-main-top"><span>01 / COBERTURA</span><ShieldCheck size={22}/></div><div><h3>{coverage[0].title}</h3><p>{coverage[0].text}</p></div><span className="protect-main-watermark">+</span></article>
+        <div className="protect-support-list">{coverage.slice(1).map(({title}) => <article className="protect-support-item" key={title}><Check size={17} aria-hidden="true"/><h3>{title}</h3></article>)}</div>
       </div>
       <div className="protect-foot"><span><CheckCheck size={15}/> Um único serviço. Um conjunto integrado de proteção.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div>
       <div className="plan-price-line protect-plus-price">
