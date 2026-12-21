@@ -158,7 +158,7 @@ function Home() {
     <section className="brands-section" aria-label="Marcas compatíveis"><div className="container brands-heading"><span>PROTEÇÃO QUE ACOMPANHA SUA ESCOLHA</span>{hydrated && <button className="carousel-toggle" onClick={() => setPaused(!paused)} aria-label={paused ? 'Reproduzir carrossel de marcas' : 'Pausar carrossel de marcas'}>{paused ? <Play size={12}/> : <Pause size={12}/>}</button>}</div><div className="marquee"><div className={`marquee-track ${paused ? 'is-paused' : ''}`}>{[0, 1].map(copy => <div className="brand-set" key={copy} aria-hidden={copy === 1}>{brands.map((brand, i) => <span className={`manufacturer manufacturer-${i % 4}`} key={brand}>{brand}</span>)}</div>)}</div></div><p>Para motos elétricas, scooters, e-bikes e outros autopropelidos.</p></section>
     <section id="protecao" className="section coverage-section"><div className="container">
       <div className="protect-intro">
-        <div className="protect-intro-copy"><h2 className="plan-product-name">Vellar Protect<span className="protect-plus">+</span></h2><p className="plan-tagline">Proteção completa. <span>Mais tranquilidade.</span></p></div>
+        <div className="protect-intro-copy"><h2 className="plan-product-name">Vellar Protect<span className="protect-plus">+</span></h2><p className="plan-tagline">Uma proteção mais ampla para acompanhar sua mobilidade elétrica.</p></div>
         <p>Um cuidado pensado para acompanhar sua mobilidade elétrica — do veículo aos componentes que fazem parte dele.</p>
       </div>
       <div className="protect-coverage-layout">
@@ -176,7 +176,7 @@ function Home() {
       <div className="container protect-basic-inner">
         <div className="protect-basic-copy">
           <h2 className="plan-product-name">Vellar Protect</h2>
-          <p className="plan-tagline">Proteção essencial. <span>Sem complicação.</span></p>
+          <p className="plan-tagline">Proteção na medida certa para seu dia a dia.</p>
           <p>Uma opção para quem busca proteger seu veículo contra roubo e furto.</p>
 
         </div>
