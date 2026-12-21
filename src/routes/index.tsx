@@ -191,7 +191,7 @@ function Home() {
       <div className="vaccine-simple-heading">
         <span className="eyebrow"><span className="tiny-line"/> INCLUSO NO VELLAR PROTECT+</span>
         <h2>Proteção que vai além<br/>do <span>veículo.</span></h2>
-        <p>Recursos de identificação e consulta já fazem parte da sua proteção, sem custo adicional.</p>
+        <p>Recursos de identificação e consulta já fazem parte de qualquer proteção contratada, sem custo adicional.</p>
       </div>
       <div className="vaccine-simple-layout">
         <VaccineVisual/>
