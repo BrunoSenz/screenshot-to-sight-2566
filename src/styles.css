@@ -1270,27 +1270,32 @@ h1, h2, h3, p, a, button, span {
 }
 
 
-/* Dark dynamic island on the light login page */
+/* Match the main page's glass dynamic island */
 .login-page .floating-nav {
-  background:rgba(9,11,10,.96);
-  border-color:rgba(255,255,255,.10);
-  box-shadow:0 8px 32px rgba(0,0,0,.18);
+  background:var(--glass);
+  border-color:var(--border);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  box-shadow:0 8px 40px oklch(0 0 0 / .2);
 }
-.login-page .floating-nav .brand { color:#fff; }
-.login-page .floating-nav .brand svg { color:#09E138; }
-.login-page .floating-nav .nav-links a { color:#e5e9e6; }
-.login-page .floating-nav .nav-links a:hover { color:#fff; }
-.login-page .floating-nav .nav-links .nav-member-link { color:#09E138!important; }
-.login-page .floating-nav .nav-cta { background:#09E138; color:#102015; }
-.login-page .floating-nav .menu-button { color:#fff; }
+.login-page .floating-nav .brand,
+.login-page .floating-nav .menu-button { color:var(--foreground); }
+.login-page .floating-nav .brand svg { color:var(--primary); }
+.login-page .floating-nav .nav-links a { color:var(--muted-foreground); }
+.login-page .floating-nav .nav-links a:hover { color:var(--foreground); }
+.login-page .floating-nav .nav-links .nav-member-link { color:var(--primary)!important; }
+.login-page .floating-nav .nav-cta {
+  background:var(--primary);
+  color:var(--primary-foreground);
+}
 @media(max-width:760px) {
   .login-page .floating-nav .nav-links.is-open {
-    background:#090b0a;
-    border:1px solid rgba(255,255,255,.10);
-    box-shadow:0 12px 30px rgba(0,0,0,.22);
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:none;
   }
-  .login-page .floating-nav .nav-links.is-open a { color:#e5e9e6; }
-  .login-page .floating-nav .nav-links.is-open .nav-member-link { color:#09E138!important; }
+  .login-page .floating-nav .nav-links.is-open a { color:var(--muted-foreground); }
+  .login-page .floating-nav .nav-links.is-open .nav-member-link { color:var(--primary)!important; }
 }
 
 /* Minimal associate login — light surface with dark dynamic island */
