@@ -166,7 +166,31 @@ function Home() {
         <div className="protect-support-list">{coverage.slice(1).map(({icon: Icon, title, text}, i) => <article className="protect-support-item" key={title}><span className="protect-support-index">0{ i + 2 }</span><span className="protect-support-icon"><Icon size={20}/></span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight className="protect-support-arrow" size={16}/></article>)}</div>
       </div>
       <div className="protect-foot"><span><CheckCheck size={15}/> Um único serviço. Um conjunto integrado de proteção.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div>
+      <div className="plan-price-line protect-plus-price">
+        <div><span className="plan-price-label">VELLAR PROTECT+</span><strong>A partir de <span>consulte sua cotação</span></strong><small>O valor é definido após a avaliação do veículo.</small></div>
+        <button className="button" onClick={contact}>Quero o Protect+ <ArrowUpRight size={16}/></button>
+      </div>
     </div></section>
+
+    <section id="protect" className="protect-basic-section">
+      <div className="container protect-basic-inner">
+        <div className="protect-basic-copy">
+          <span className="eyebrow"><span className="tiny-line"/> VELLAR PROTECT</span>
+          <h2>Proteção essencial.<br/><span>Sem complicação.</span></h2>
+          <p>Uma opção para quem busca proteger seu veículo contra roubo e furto.</p>
+          <div className="protect-basic-includes">
+            <span><ShieldCheck size={18}/> Roubo e furto</span>
+            <span><Fingerprint size={18}/> Vellar ID e Vacina Antifurto inclusos</span>
+          </div>
+        </div>
+        <div className="protect-basic-offer">
+          <span className="plan-price-label">VELLAR PROTECT</span>
+          <strong>A partir de <span>consulte sua cotação</span></strong>
+          <small>O valor é definido após a avaliação do veículo.</small>
+          <button className="button" onClick={contact}>Quero o Protect <ArrowUpRight size={16}/></button>
+        </div>
+      </div>
+    </section>
 
     <section id="vacina" className="feature-section vaccine-integrated-section"><div className="container">
       <div className="vaccine-simple-heading">
