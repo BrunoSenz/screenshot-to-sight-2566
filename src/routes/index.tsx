@@ -182,7 +182,7 @@ function Home() {
           <p>Selos com tecnologia VOID e um código exclusivo ajudam a identificar o veículo, o chassi e a bateria, além de evidenciar tentativas de remoção.</p>
         </div>
       </div>
-      <a href="#consulta" className="vaccine-simple-id"><span><strong>Vellar ID</strong> também está incluído no Protect+.</span><span>Conhecer <ArrowUpRight size={15}/></span></a>
+      <a href="#consulta" className="vaccine-simple-id"><span><strong>Vellar <em>ID</em></strong> também está incluído no Protect+.</span><span>Conhecer <ArrowUpRight size={15}/></span></a>
     </div></section>
     <section id="interesse" className="section lead-section">
       <div className="container">
