@@ -4,6 +4,29 @@ export function Brand({ compact = false }: { compact?: boolean }) {
   return <span className={`brand ${compact ? 'brand-small' : ''}`}><img className="brand-mark" src="https://www.vellarconsultoria.com.br/logo.png" alt="" aria-hidden="true" />Vellar<span className="brand-dot">®</span></span>;
 }
 
+
+const manufacturerMarks: Record<string, string> = {
+  GOO: 'M12 5a7 7 0 1 0 0 14a7 7 0 0 0 0-14Zm0 3a4 4 0 1 1 0 8a4 4 0 0 1 0-8ZM21 7v10',
+  HITWAY: 'M3 5v14M9 5v14M3 12h6M13 5l4 14l4-14',
+  SHINERAY: 'M5 5l14 14M19 5L5 19M12 3v18',
+  VOLTZ: 'M13 2L5 13h6l-1 9l9-12h-6l1-8Z',
+  WATTS: 'M2 6l4 13l5-9l5 9l6-13',
+  TAILG: 'M4 5h16M12 5v14M6 19h12',
+  NIU: 'M4 18V6l8 12V6l8 12V6',
+  YADEA: 'M12 2l9 5v10l-9 5l-9-5V7l9-5Zm-4 7l4 7l4-7',
+  CALOI: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0Zm4 0h8',
+  SENSE: 'M19 6H9a4 4 0 0 0 0 8h6a4 4 0 0 1 0 8H5',
+  XIAOMI: 'M4 18V6h7a4 4 0 0 1 4 4v8M15 10h5v8',
+  'MOTO CHEFE': 'M3 17l3-8h12l3 8M8 9l4-5l4 5M9 17h6',
+};
+export function ManufacturerLogo({ name }: { name: string }) {
+  const wordClass = name === 'NIU' ? 'is-niu' : name === 'SHINERAY' ? 'is-shineray' : name === 'CALOI' ? 'is-caloi' : name === 'MOTO CHEFE' ? 'is-moto-chefe' : '';
+  return <span className={`manufacturer-logo ${wordClass}`} role="img" aria-label={`Logo ${name}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={manufacturerMarks[name] || 'M4 5h16v14H4z'} /></svg>
+    <span>{name === 'MOTO CHEFE' ? <>MOTO <b>CHEFE</b></> : name}</span>
+  </span>;
+}
+
 export function QRVisual() {
   return <svg className="qr" viewBox="0 0 29 29" aria-label="Representação ilustrativa de QR Code" role="img"><rect width="29" height="29" fill="var(--paper)"/>{Array.from({length: 25}, (_, y) => Array.from({length: 25}, (_, x) => {
     const finder = (x < 7 && y < 7) || (x > 17 && y < 7) || (x < 7 && y > 17);
