@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@650;700;750;800&display=swap');
 @custom-variant dark (&:is(.dark *));
 @theme inline {
  --font-sans: 'Inter', sans-serif;
@@ -1496,12 +1497,20 @@ h1, h2, h3, p, a, button, span {
 .plan-product-name {
   margin:0;
   color:var(--foreground);
+  font-family:'Nunito','Inter',sans-serif;
   font-size:clamp(29px,3vw,36px);
   line-height:1.05;
-  font-weight:720;
-  letter-spacing:-1.5px;
+  font-weight:800;
+  letter-spacing:-1.25px;
 }
-.plan-product-name .protect-plus { color:#09E138; }
+.plan-product-name .protect-plus {
+  color:#09E138;
+  display:inline-block;
+  margin-left:-.035em;
+  font-size:.91em;
+  font-weight:800;
+  letter-spacing:-.08em;
+}
 .plan-tagline {
   margin:9px 0 0;
   color:rgba(255,255,255,.62);
