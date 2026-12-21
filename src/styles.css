@@ -1422,3 +1422,71 @@ h1, h2, h3, p, a, button, span {
     border-top:1px solid rgba(255,255,255,.16);
   }
 }
+
+
+/* Refinamento dos planos: lista simples no Protect+ e CTA distinto no Protect */
+.protect-support-list {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:0;
+  padding:8px 0;
+}
+.protect-support-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-height:68px;
+  padding:15px 5px;
+  border:0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  transition:none;
+}
+.protect-support-item:last-child { border-bottom:0; }
+.protect-support-item:hover {
+  transform:none;
+  border-color:rgba(255,255,255,.12);
+  background:none;
+  box-shadow:none;
+}
+.protect-support-item > svg {
+  flex:0 0 auto;
+  color:#09E138;
+  stroke-width:2.2;
+}
+.protect-support-item h3 {
+  margin:0;
+  color:rgba(255,255,255,.92);
+  font-size:14px;
+  font-weight:550;
+  letter-spacing:-.15px;
+}
+.protect-basic-offer {
+  padding:0;
+  border:0;
+  background:none;
+  box-shadow:none;
+}
+.protect-basic-cta {
+  min-height:46px;
+  margin-top:8px;
+  padding:0 20px;
+  color:#071009;
+  background:#09E138;
+  border:1px solid #09E138;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:none;
+}
+.protect-basic-cta:hover { background:#09E138; filter:brightness(.94); }
+@media(max-width:760px) {
+  .protect-support-list { padding:0 3px; }
+  .protect-support-item { min-height:55px; padding:13px 2px; }
+  .protect-support-item h3 { font-size:12px; }
+  .protect-basic-offer { padding:0; border:0; }
+  .protect-basic-cta { min-height:44px; }
+}
