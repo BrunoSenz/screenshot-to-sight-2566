@@ -178,10 +178,7 @@ function Home() {
           <span className="eyebrow"><span className="tiny-line"/> VELLAR PROTECT</span>
           <h2>Proteção essencial.<br/><span>Sem complicação.</span></h2>
           <p>Uma opção para quem busca proteger seu veículo contra roubo e furto.</p>
-          <div className="protect-basic-includes">
-            <span><ShieldCheck size={18}/> Roubo e furto</span>
-            <span><Fingerprint size={18}/> Vellar ID e Vacina Antifurto inclusos</span>
-          </div>
+
         </div>
         <div className="protect-basic-offer">
           <span className="plan-price-label">VELLAR PROTECT</span>
