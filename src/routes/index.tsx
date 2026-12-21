@@ -182,7 +182,7 @@ function Home() {
         </div>
         <div className="protect-basic-offer">
           <div className="plan-price-display"><span>A partir de</span><strong>R$ 39,90</strong></div>
-          <button className="button plan-basic-cta" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
+          <button className="text-link plan-quote-link" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
         </div>
       </div>
     </section>
