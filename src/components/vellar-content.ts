@@ -12,5 +12,4 @@ export const faqs = [
   { question: 'Como funciona a consulta por QR Code?', answer: 'A proposta é permitir que qualquer pessoa leia o QR Code e consulte as informações públicas de identificação e situação cadastral, incluindo eventuais registros de furto ou roubo. A demonstração deste site é ilustrativa; consulte a Vellar sobre a disponibilidade da plataforma oficial.' },
   { question: 'A bateria também pode ser protegida?', answer: 'Sim. O furto da bateria está entre as coberturas apresentadas pela Vellar. Os componentes aceitos, limites e regras dependem das condições de adesão do veículo.' },
   { question: 'Como funciona a assistência com guincho?', answer: 'A assistência prevê guincho 24 horas, com até duas utilizações por ano. A área atendida, os limites e a forma de solicitar o serviço seguem as condições de adesão.' },
-  { question: 'Quando a proteção é ativada?', answer: 'Primeiro, você faz a adesão e recebe o kit antifurto. Depois, instala os identificadores e envia os registros para a vistoria digital. A proteção é ativada após a conclusão e a validação dessas etapas.' },
 ];
