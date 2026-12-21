@@ -164,7 +164,7 @@ function Home() {
       <div className="protect-coverage-layout">
         {coverage.map((item, index) => {
           const CoverageIcon = item.icon;
-          const images = ['/images/painel-moto.jpeg', '/images/protect-bateria.jpeg', '/images/protect-colisoes.jpeg', '/images/protect-guincho.jpeg'];
+          const images = ['/images/painel-moto.jpeg', '/images/protect-colisoes.jpeg', '/images/protect-guincho.jpeg', '/images/protect-bateria.jpeg'];
           return <article className="protect-main-coverage" key={item.title}>
             <img className="protect-main-image" src={images[index]} alt={`Imagem ilustrativa: ${item.title.toLowerCase()}`} loading="lazy"/>
             <div className="protect-main-top"><span>{String(index + 1).padStart(2, '0')} / COBERTURA</span><CoverageIcon size={22}/></div>
