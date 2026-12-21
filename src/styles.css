@@ -1240,6 +1240,10 @@ h1, h2, h3, p, a, button, span {
 .vaccine-simple-layout .vaccine-photo-scene { min-height:0; padding:0; }
 .vaccine-simple-layout .vaccine-photo-card { width:100%; max-width:none; height:350px; border-radius:14px; transform:none; box-shadow:0 18px 38px rgba(20,35,24,.16); }
 .vaccine-simple-layout .vaccine-photo-info { display:none; }
+.vaccine-application-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.vaccine-application { min-width:0; margin:0; }
+.vaccine-application img { display:block; width:100%; aspect-ratio:1.45/1; object-fit:cover; border-radius:9px; background:#ecefec; }
+.vaccine-application figcaption { margin-top:8px; color:#59625c; font-size:11px; line-height:1.4; }
 .vaccine-simple-copy { max-width:390px; }
 .vaccine-simple-copy .eyebrow { color:#168c35; }
 .vaccine-simple-copy h3 { margin:15px 0 10px; color:#171b18; font-size:clamp(24px,3vw,32px); line-height:1.12; letter-spacing:-.045em; font-weight:620; }
@@ -1255,6 +1259,9 @@ h1, h2, h3, p, a, button, span {
  .vaccine-simple-heading p { font-size:12px; line-height:1.7; }
  .vaccine-simple-layout { grid-template-columns:1fr; gap:20px; }
  .vaccine-simple-layout .vaccine-photo-card { height:245px; border-radius:12px; }
+ .vaccine-application-grid { grid-template-columns:1fr; gap:14px; margin-top:12px; }
+ .vaccine-application img { aspect-ratio:1.7/1; }
+ .vaccine-application figcaption { margin-top:6px; font-size:11px; }
  .vaccine-simple-copy h3 { margin:10px 0 7px; font-size:24px; }
  .vaccine-simple-copy p { font-size:12px; line-height:1.75; }
  .vaccine-simple-id { margin-top:22px; padding:14px 0; font-size:11px; }
