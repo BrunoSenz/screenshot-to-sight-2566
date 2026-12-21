@@ -163,7 +163,7 @@ function Home() {
       </div>
       <div className="protect-coverage-layout">
         <article className="protect-main-coverage"><img className="protect-main-image" src="/images/painel-moto.jpeg" alt="Detalhe do painel digital de uma moto elétrica" loading="lazy"/><div className="protect-main-top"><span>01 / COBERTURA</span><ShieldCheck size={22}/></div><div><h3>{coverage[0].title}</h3><p>{coverage[0].text}</p></div><span className="protect-main-watermark">+</span></article>
-        <div className="protect-support-list">{coverage.slice(1).map(({icon: Icon, title, text}, i) => <article className="protect-support-item" key={title}><span className="protect-support-index">0{ i + 2 }</span><span className="protect-support-icon"><Icon size={20}/></span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight className="protect-support-arrow" size={16}/></article>)}</div>
+        <div className="protect-support-list">{coverage.slice(1).map(({title}) => <article className="protect-support-item" key={title}><Check size={17} aria-hidden="true"/><h3>{title}</h3></article>)}</div>
       </div>
       <div className="protect-foot"><span><CheckCheck size={15}/> Um único serviço. Um conjunto integrado de proteção.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div>
       <div className="plan-price-line protect-plus-price">
@@ -186,7 +186,7 @@ function Home() {
         <div className="protect-basic-offer">
           <span className="plan-price-label">VELLAR PROTECT</span>
           <div className="protect-basic-price"><strong>A partir de <span>consulte sua cotação</span></strong><small>Valor definido após a avaliação do veículo.</small></div>
-          <button className="text-link plan-quote-link" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
+          <button className="button plan-basic-cta" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
         </div>
       </div>
     </section>
