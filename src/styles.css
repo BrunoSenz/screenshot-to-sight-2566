@@ -1315,6 +1315,15 @@ h1, h2, h3, p, a, button, span {
   border-color:#09e138;
   box-shadow:0 0 0 3px rgba(9,225,56,.10);
 }
+.login-forgot-link {
+  justify-self:end;
+  margin-top:-2px;
+  color:#09E138;
+  font-size:11px;
+  line-height:1.4;
+  text-decoration:none;
+}
+.login-forgot-link:hover { text-decoration:underline; }
 .login-submit {
   min-height:49px;
   margin-top:14px;
