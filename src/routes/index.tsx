@@ -175,7 +175,7 @@ function Home() {
       </div>
       <div className="protect-foot"><span><CheckCheck size={15}/> Um único serviço. Um conjunto integrado de proteção.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div>
       <div className="plan-price-line protect-plus-price">
-        <div className="plan-price-copy"><div className="plan-price-display"><span>A partir de</span><strong>R$ 69,90</strong></div></div>
+        <div className="plan-price-copy"><div className="plan-price-display"><span>A partir de</span><strong>R$ 69,90</strong><span>/mês</span></div></div>
         <button className="text-link plan-quote-link" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
       </div>
     </div></section>
@@ -189,7 +189,7 @@ function Home() {
 
         </div>
         <div className="protect-basic-offer">
-          <div className="plan-price-display"><span>A partir de</span><strong>R$ 39,90</strong></div>
+          <div className="plan-price-display"><span>A partir de</span><strong>R$ 39,90</strong><span>/mês</span></div>
           <button className="text-link plan-quote-link" onClick={contact}>Solicitar cotação <ArrowUpRight size={16}/></button>
         </div>
       </div>
