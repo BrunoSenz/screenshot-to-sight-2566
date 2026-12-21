@@ -1490,3 +1490,53 @@ h1, h2, h3, p, a, button, span {
   .protect-basic-offer { padding:0; border:0; }
   .protect-basic-cta { min-height:44px; }
 }
+
+
+/* Hierarquia dos planos e apresentação dos valores */
+.plan-product-name {
+  margin:0;
+  color:var(--foreground);
+  font-size:clamp(29px,3vw,36px);
+  line-height:1.05;
+  font-weight:720;
+  letter-spacing:-1.5px;
+}
+.plan-product-name .protect-plus { color:#09E138; }
+.plan-tagline {
+  margin:13px 0 0;
+  color:rgba(255,255,255,.82);
+  font-size:clamp(27px,3.4vw,39px);
+  line-height:1.08;
+  font-weight:560;
+  letter-spacing:-1.5px;
+}
+.plan-tagline span { color:rgba(255,255,255,.58); }
+.protect-basic-copy .plan-tagline { margin:14px 0 12px; }
+.plan-price-display {
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  white-space:nowrap;
+}
+.plan-price-display > span {
+  color:var(--muted-foreground);
+  font-size:12px;
+  font-weight:500;
+}
+.plan-price-display > strong {
+  color:#09E138;
+  font-size:clamp(30px,3.2vw,38px);
+  line-height:1;
+  font-weight:750;
+  letter-spacing:-1.2px;
+}
+.protect-basic-offer .plan-price-display > span { color:rgba(255,255,255,.62); }
+.protect-basic-offer .plan-price-display > strong { color:#09E138; }
+@media(max-width:760px) {
+  .plan-product-name { font-size:29px; letter-spacing:-1.1px; }
+  .plan-tagline { margin-top:10px; font-size:29px; letter-spacing:-1.1px; }
+  .protect-basic-copy .plan-tagline { margin:10px 0 9px; }
+  .plan-price-display { gap:8px; }
+  .plan-price-display > span { font-size:11px; }
+  .plan-price-display > strong { font-size:32px; }
+}
