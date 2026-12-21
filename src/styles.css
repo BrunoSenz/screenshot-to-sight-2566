@@ -1561,3 +1561,43 @@ h1, h2, h3, p, a, button, span {
   border-color:rgba(255,255,255,.16);
   background:#101110;
 }
+
+/* Menos divisórias, mais respiro */
+.brands-section {
+  border-bottom:0;
+}
+.feature-section,
+.coverage-section,
+.difference-section {
+  border-block:0;
+}
+.ecosystem-card,
+.coverage-card,
+.about-pillar {
+  border-color:transparent;
+}
+.ecosystem-card {
+  background:linear-gradient(140deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+}
+.ecosystem-card.featured {
+  border-color:transparent;
+}
+.coverage-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+}
+.about-section {
+  border-block:0;
+}
+.about-pillar {
+  background:#f8faf8;
+}
+.difference-items span {
+  border-color:transparent;
+  background:rgba(255,255,255,.045);
+}
+.plan-price-line {
+  border-top:0;
+}
+.protect-main-coverage {
+  border-color:rgba(255,255,255,.08);
+}
