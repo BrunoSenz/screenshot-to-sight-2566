@@ -162,8 +162,16 @@ function Home() {
         <p>Um cuidado pensado para acompanhar sua mobilidade elétrica — do veículo aos componentes que fazem parte dele.</p>
       </div>
       <div className="protect-coverage-layout">
-        <article className="protect-main-coverage"><img className="protect-main-image" src="/images/painel-moto.jpeg" alt="Detalhe do painel digital de uma moto elétrica" loading="lazy"/><div className="protect-main-top"><span>01 / COBERTURA</span><ShieldCheck size={22}/></div><div><h3>{coverage[0].title}</h3><p>{coverage[0].text}</p></div><span className="protect-main-watermark">+</span></article>
-        <div className="protect-support-list">{coverage.slice(1).map(({title}) => <article className="protect-support-item" key={title}><Check size={17} aria-hidden="true"/><h3>{title}</h3></article>)}</div>
+        {coverage.map((item, index) => {
+          const CoverageIcon = item.icon;
+          const images = ['/images/painel-moto.jpeg', '/images/protect-bateria.jpeg', '/images/protect-colisoes.jpeg', '/images/protect-guincho.jpeg'];
+          return <article className="protect-main-coverage" key={item.title}>
+            <img className="protect-main-image" src={images[index]} alt={`Imagem ilustrativa: ${item.title.toLowerCase()}`} loading="lazy"/>
+            <div className="protect-main-top"><span>{String(index + 1).padStart(2, '0')} / COBERTURA</span><CoverageIcon size={22}/></div>
+            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            <span className="protect-main-watermark">+</span>
+          </article>;
+        })}
       </div>
       <div className="protect-foot"><span><CheckCheck size={15}/> Um único serviço. Um conjunto integrado de proteção.</span><button onClick={() => setModal('conditions')}>Consultar condições e regras <ArrowUpRight size={14}/></button></div>
       <div className="plan-price-line protect-plus-price">
