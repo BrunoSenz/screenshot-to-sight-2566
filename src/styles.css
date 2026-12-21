@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@650;700;750;800&display=swap');
+@font-face { font-family:'Nunito'; src:url('/fonts/nunito-variable.ttf') format('truetype'); font-style:normal; font-weight:200 1000; font-display:swap; }
 @custom-variant dark (&:is(.dark *));
 @theme inline {
  --font-sans: 'Inter', sans-serif;
