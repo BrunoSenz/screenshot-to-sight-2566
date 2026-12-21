@@ -21,7 +21,7 @@ const coverage = [
   { icon: ShieldCheck, title: 'Roubo e furto', text: 'Mais tranquilidade para proteger seu veículo no dia a dia.' },
   { icon: Battery, title: 'Furto da bateria', text: 'Seu veículo não é a única coisa que merece proteção. A bateria também.' },
   { icon: Zap, title: 'Colisões e quedas', text: 'Cobertura para colisões e quedas, conforme as condições de adesão.' },
-  { icon: Truck, title: 'Guincho 24 horas', text: 'Guincho 24 horas, com até duas utilizações por ano.' },
+  { icon: Truck, title: 'Guincho 24h', text: 'Guincho 24 horas, com até duas utilizações por ano.' },
 ];
 const brazilTargets = [
   ['AC', 112, 275], ['AL', 414, 246], ['AP', 270, 83], ['AM', 183, 174],
