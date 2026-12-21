@@ -1640,3 +1640,16 @@ h1, h2, h3, p, a, button, span {
 .protect-main-coverage {
   border-color:rgba(255,255,255,.08);
 }
+
+/* Manufacturer marks: monochrome vector wordmarks */
+.manufacturer-logo { display:inline-flex; align-items:center; justify-content:center; gap:9px; flex:0 0 auto; min-width:max-content; color:#a3a6a4; opacity:.88; transition:opacity .2s,color .2s; }
+.manufacturer-logo:hover { opacity:1; color:#d0d3d1; }
+.manufacturer-logo svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:0 0 auto; }
+.manufacturer-logo>span { font-family:Arial,sans-serif; font-size:19px; line-height:1; font-weight:850; letter-spacing:-1px; white-space:nowrap; }
+.manufacturer-logo.is-niu { gap:7px; }
+.manufacturer-logo.is-niu>span { font-size:25px; font-weight:900; letter-spacing:-2.5px; text-transform:lowercase; }
+.manufacturer-logo.is-shineray>span { font-style:italic; font-size:18px; letter-spacing:-1.2px; }
+.manufacturer-logo.is-caloi>span { font-style:italic; font-weight:900; letter-spacing:-1.3px; }
+.manufacturer-logo.is-moto-chefe { gap:7px; }
+.manufacturer-logo.is-moto-chefe>span { font-size:15px; letter-spacing:-.6px; }
+.manufacturer-logo.is-moto-chefe b { font-weight:950; }
