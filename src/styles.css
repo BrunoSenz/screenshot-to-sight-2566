@@ -1651,3 +1651,27 @@ h1, h2, h3, p, a, button, span {
 @media(max-width:760px) {
   .protect-coverage-layout { grid-template-columns:1fr; gap:10px; }
 }
+
+
+/* Touca natalina no CTA principal do hero */
+.hero-quote-button { position:relative; }
+.hero-quote-button .christmas-hat {
+  position:absolute;
+  z-index:3;
+  top:-23px;
+  right:-17px;
+  width:57px;
+  height:auto;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  transform:rotate(13deg);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.28));
+}
+@media(max-width:760px) {
+  .hero-quote-button .christmas-hat {
+    top:-19px;
+    right:-14px;
+    width:49px;
+  }
+}
