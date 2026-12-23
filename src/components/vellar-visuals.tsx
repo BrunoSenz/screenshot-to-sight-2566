@@ -1,7 +1,7 @@
 import { ArrowUpRight, BatteryCharging, Check, Fingerprint, LockKeyhole, ScanLine, ShieldCheck } from 'lucide-react';
 
 export function Brand({ compact = false, iconOnly = false }: { compact?: boolean; iconOnly?: boolean }) {
-  return <span className={`brand ${compact ? 'brand-small' : ''} ${iconOnly ? 'gap-0' : ''}`}><img className={`brand-mark ${iconOnly ? 'h-[52px] w-[52px] translate-x-3 object-contain sm:h-14 sm:w-14' : ''}`} src="https://www.vellarconsultoria.com.br/logo.png" alt="" aria-hidden="true" />{!iconOnly && <>Vellar<span className="brand-dot">®</span></>}</span>;
+  return <span className={`brand ${compact ? 'brand-small' : ''} ${iconOnly ? 'gap-0' : ''}`}><img className={`brand-mark ${iconOnly ? 'h-14 w-14 translate-x-3 object-contain sm:h-15 sm:w-15' : ''}`} src="https://www.vellarconsultoria.com.br/logo.png" alt="" aria-hidden="true" />{!iconOnly && <>Vellar<span className="brand-dot">®</span></>}</span>;
 }
 
 
