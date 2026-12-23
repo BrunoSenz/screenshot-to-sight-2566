@@ -1658,8 +1658,8 @@ h1, h2, h3, p, a, button, span {
 .hero-quote-button .christmas-hat {
   position:absolute;
   z-index:3;
-  top:-23px;
-  right:-17px;
+  top:-29px;
+  right:-23px;
   width:57px;
   height:auto;
   object-fit:contain;
@@ -1670,8 +1670,8 @@ h1, h2, h3, p, a, button, span {
 }
 @media(max-width:760px) {
   .hero-quote-button .christmas-hat {
-    top:-19px;
-    right:-14px;
+    top:-25px;
+    right:-20px;
     width:49px;
   }
 }
