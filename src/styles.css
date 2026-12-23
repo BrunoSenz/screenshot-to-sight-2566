@@ -1675,3 +1675,49 @@ h1, h2, h3, p, a, button, span {
     width:49px;
   }
 }
+
+/* Efeito sazonal de neve na hero — remover este bloco e .hero-snow no JSX para desativar */
+.hero-snow {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  opacity:.28;
+}
+.hero-snow::before,
+.hero-snow::after {
+  content:"";
+  position:absolute;
+  inset:-100% 0 0;
+  background-repeat:repeat;
+  will-change:transform;
+}
+.hero-snow::before {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,rgba(255,255,255,.9) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 90px 110px,rgba(255,255,255,.8) 98%,transparent),
+    radial-gradient(2px 2px at 160px 70px,rgba(255,255,255,.75) 98%,transparent);
+  background-size:210px 190px;
+  animation:hero-snow-fall 22s linear infinite;
+}
+.hero-snow::after {
+  background-image:
+    radial-gradient(1px 1px at 35px 55px,rgba(255,255,255,.8) 98%,transparent),
+    radial-gradient(1.5px 1.5px at 125px 145px,rgba(255,255,255,.75) 98%,transparent),
+    radial-gradient(1px 1px at 195px 25px,rgba(255,255,255,.7) 98%,transparent);
+  background-size:270px 230px;
+  opacity:.65;
+  animation:hero-snow-fall 30s linear infinite;
+}
+@keyframes hero-snow-fall {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(-18px,65%,0); }
+}
+@media(max-width:760px) {
+  .hero-snow { opacity:.23; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-snow::before,
+  .hero-snow::after { animation:none; }
+}
